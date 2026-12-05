@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 
 const SB_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
-const SB_KEY = process.env.SUPABASE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+const SB_KEY = (process.env.SUPABASE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || '').replace(/\s+/g, '');
 const DATA_DIR = path.join(__dirname, 'data');
 const useCloud = !!(SB_URL && SB_KEY);
 
