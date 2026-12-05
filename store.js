@@ -15,7 +15,8 @@ const mem = {};            // key -> value (항상 메모리에 전부 들고 �
 const dirty = new Set();
 let timer = null, saving = Promise.resolve();
 
-const sbHeaders = extra => Object.assign({ apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'content-type': 'application/json' }, extra || {});
+// 새 형식 키(sb_secret_…)는 apikey 헤더에만, 예전 JWT 키는 Authorization 에도
+const sbHeaders = extra => Object.assign({ apikey: SB_KEY, 'content-type': 'application/json' }, SB_KEY.startsWith('sb_') ? {} : { Authorization: `Bearer ${SB_KEY}` }, extra || {});
 
 async function load() {
   if (useCloud) {
