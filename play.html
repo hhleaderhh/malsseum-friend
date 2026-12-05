@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#4FB8F5">
+<title>말씀 퀴즈</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1C2541; --sky1: #6FD0FF; --sky2: #2E86E6; --cream: #FFF6DE; --cream2: #FFE7AE; --paper: #FFFBF0;
+    --gold1: #FFDF5A; --gold2: #F5A300; --green1: #86E85E; --green2: #2DA53C; --red1: #FF8A73; --red2: #D9372D; --blue1: #62BEFF; --blue2: #1D72D8;
+    --ink: #2B2440; --soft: #7A6F8C;
+    --game: "Jua", "Pretendard", "Noto Sans CJK KR", sans-serif;
+    --ol: 2px 0 0 var(--navy), -2px 0 0 var(--navy), 0 2px 0 var(--navy), 0 -2px 0 var(--navy), 1.5px 1.5px 0 var(--navy), -1.5px 1.5px 0 var(--navy), 1.5px -1.5px 0 var(--navy), -1.5px -1.5px 0 var(--navy), 0 4px 0 var(--navy);
+    --ol-big: 3px 0 0 var(--navy), -3px 0 0 var(--navy), 0 3px 0 var(--navy), 0 -3px 0 var(--navy), 2.5px 2.5px 0 var(--navy), -2.5px 2.5px 0 var(--navy), 2.5px -2.5px 0 var(--navy), -2.5px -2.5px 0 var(--navy), 0 7px 0 var(--navy);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: var(--ink); overflow: hidden; display: flex; flex-direction: column;
+    background: repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 18px, transparent 18px 36px), linear-gradient(180deg, var(--sky1), var(--sky2) 80%); transition: background .3s; }
+  body.ok { background: repeating-conic-gradient(from 0deg at 50% 32%, rgba(255,255,255,.14) 0 10deg, transparent 10deg 20deg), linear-gradient(180deg, #A8F07E, #36B04A 80%); }
+  body.no { background: repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 18px, transparent 18px 36px), linear-gradient(180deg, #FF9F8A, #CF3B31 80%); }
+  body.gold { background: repeating-conic-gradient(from 0deg at 50% 30%, rgba(255,255,255,.18) 0 10deg, transparent 10deg 20deg), linear-gradient(180deg, #FFE680, #F5A300 85%); }
+  .g { font-family: var(--game); font-weight: 400; }
+  .ol { color: #fff; text-shadow: var(--ol); }
+
+  header { display: flex; justify-content: space-between; align-items: center; padding: calc(10px + env(safe-area-inset-top)) 12px 6px; gap: 8px; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; background: var(--cream); border: 3px solid var(--navy); border-radius: 999px; padding: 2px 12px 2px 2px; font-weight: 900; font-size: 15px; box-shadow: 0 3px 0 var(--navy); }
+  .tag.score { padding: 3px 12px 3px 6px; font-family: var(--game); font-weight: 400; font-size: 18px; }
+  .star { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--navy); background: linear-gradient(var(--gold1), var(--gold2)); align-items: center; justify-content: center; color: #fff; font-size: 13px; text-shadow: 0 1px 0 var(--navy); }
+  .ava { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: var(--game); font-size: 15px; color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.35); border: 2px solid var(--navy); flex: 0 0 auto; }
+  main { flex: 1; display: flex; flex-direction: column; padding: 6px 14px calc(16px + env(safe-area-inset-bottom)); min-height: 0; }
+  .center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
+
+  .card { position: relative; background: var(--cream); border: 4px solid var(--navy); border-radius: 24px; padding: 26px 18px 18px; width: 100%; max-width: 380px; box-shadow: inset 0 0 0 4px rgba(255,255,255,.85), 0 7px 0 rgba(28,37,65,.4); }
+  .ribbon { position: absolute; top: -19px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: linear-gradient(180deg, var(--blue1), var(--blue2)); border: 3px solid var(--navy); border-radius: 12px; padding: 3px 18px; font-family: var(--game); font-size: 18px; color: #fff; text-shadow: var(--ol); box-shadow: inset 0 3px 0 rgba(255,255,255,.5), 0 4px 0 var(--navy); }
+  .ribbon.gold { background: linear-gradient(180deg, var(--gold1), var(--gold2)); }
+  .logo { font-family: var(--game); font-size: 58px; line-height: 1; color: #fff; text-shadow: var(--ol-big); transform: rotate(-4deg); }
+  .logo span { color: var(--gold1); }
+  .bounce { animation: bounce 2s ease-in-out infinite; }
+  @keyframes bounce { 50% { transform: rotate(-4deg) translateY(-8px); } }
+  .sub { font-weight: 800; font-size: 15px; color: #fff; text-shadow: 0 2px 0 rgba(28,37,65,.5); }
+  .dark { color: var(--soft); text-shadow: none; }
+
+  input[type=text] { width: 100%; font-size: 22px; padding: 13px; border-radius: 14px; border: 3px solid #E2CC95; background: #fff; color: var(--ink); text-align: center; font-weight: 900; outline: none; font-family: inherit; }
+  input[type=text]:focus { border-color: var(--blue2); }
+  .gb { --c1: var(--blue1); --c2: var(--blue2); position: relative; border: 3px solid var(--navy); border-radius: 18px; padding: 12px 18px; font-family: var(--game); font-size: 24px; color: #fff; text-shadow: var(--ol); letter-spacing: .5px;
+    background: linear-gradient(180deg, var(--c1), var(--c2)); box-shadow: inset 0 4px 0 rgba(255,255,255,.55), inset 0 -6px 0 rgba(0,0,0,.16), 0 6px 0 var(--navy); transition: transform .06s, box-shadow .06s, filter .2s, opacity .2s; }
+  .gb:active { transform: translateY(5px); box-shadow: inset 0 4px 0 rgba(255,255,255,.55), inset 0 -3px 0 rgba(0,0,0,.16), 0 1px 0 var(--navy); }
+  .gb.gold { --c1: var(--gold1); --c2: var(--gold2); } .gb.green { --c1: var(--green1); --c2: var(--green2); } .gb.red { --c1: var(--red1); --c2: var(--red2); }
+  .gb:disabled { filter: grayscale(.6); }
+  .err { color: var(--red2); font-weight: 900; min-height: 1.2em; margin-top: 10px; font-size: 15px; }
+
+  .pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(28,37,65,.55); color: #fff; border: 2px solid rgba(255,255,255,.6); padding: 6px 16px; border-radius: 999px; font-weight: 900; font-size: 15px; }
+  .dots span { display: inline-block; width: 14px; height: 14px; margin: 0 4px; border-radius: 50%; border: 3px solid var(--navy); background: var(--gold1); animation: dot 1.2s infinite ease-in-out; }
+  .dots span:nth-child(2) { animation-delay: .15s; } .dots span:nth-child(3) { animation-delay: .3s; }
+  @keyframes dot { 0%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-12px); } }
+
+  .qcard { background: var(--cream); border: 4px solid var(--navy); border-radius: 20px; padding: 14px 16px; font-size: 20px; font-weight: 900; line-height: 1.38; text-align: center; color: var(--navy); word-break: keep-all; box-shadow: inset 0 0 0 3px #fff, 0 5px 0 rgba(28,37,65,.4); width: 100%; }
+  .countdown { font-family: var(--game); font-size: 150px; line-height: 1; color: var(--gold1); text-shadow: 4px 0 0 var(--navy), -4px 0 0 var(--navy), 0 4px 0 var(--navy), 0 -4px 0 var(--navy), 3px 3px 0 var(--navy), -3px 3px 0 var(--navy), 3px -3px 0 var(--navy), -3px -3px 0 var(--navy), 0 10px 0 var(--navy); }
+  .zoom { animation: zoom .8s cubic-bezier(.2,1.5,.4,1); }
+  @keyframes zoom { from { transform: scale(2.2) rotate(-12deg); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .tbar { height: 26px; border: 3px solid var(--navy); border-radius: 999px; background: rgba(28,37,65,.35); margin: 12px 0; overflow: hidden; position: relative; flex: 0 0 auto; }
+  .tbar i { position: absolute; inset: 0; transform-origin: left; background: linear-gradient(180deg, var(--gold1), var(--gold2)); box-shadow: inset 0 3px 0 rgba(255,255,255,.5); border-radius: 999px; }
+  .tbar.hurry i { background: linear-gradient(180deg, var(--red1), var(--red2)); }
+  .tbar b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--game); font-weight: 400; font-size: 16px; color: #fff; text-shadow: var(--ol); }
+  .qtop .qcard { font-size: 17px; padding: 10px 14px; }
+
+  .choices { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-height: 0; padding-bottom: 6px; }
+  .choice { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 21px; line-height: 1.25; word-break: keep-all; min-height: 96px; padding: 10px; }
+  .lt { width: 40px; height: 40px; border-radius: 12px; border: 3px solid var(--navy); background: linear-gradient(var(--gold1), var(--gold2)); font-family: var(--game); font-size: 22px; color: #fff; text-shadow: 0 2px 0 var(--navy); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 3px 0 rgba(255,255,255,.5); }
+  .choices.locked .choice { filter: grayscale(.85) brightness(.9); opacity: .55; }
+  .choices.locked .choice.mine { --c1: var(--gold1); --c2: var(--gold2); filter: none; opacity: 1; transform: scale(1.04); }
+  .choices.locked .choice.mine .lt { background: linear-gradient(var(--blue1), var(--blue2)); }
+  .sent { text-align: center; padding: 0 0 10px; }
+  .sent b { font-family: var(--game); font-weight: 400; font-size: 26px; display: block; color: #fff; text-shadow: var(--ol); }
+
+  .medal { width: 110px; height: 110px; border-radius: 50%; border: 5px solid var(--navy); display: flex; align-items: center; justify-content: center; font-family: var(--game); font-size: 66px; color: #fff; text-shadow: var(--ol); box-shadow: inset 0 6px 0 rgba(255,255,255,.5), inset 0 -8px 0 rgba(0,0,0,.15), 0 7px 0 var(--navy); }
+  .medal.ok { background: linear-gradient(var(--green1), var(--green2)); } .medal.no { background: linear-gradient(var(--red1), var(--red2)); } .medal.gold { background: linear-gradient(var(--gold1), var(--gold2)); }
+  .verdict { font-family: var(--game); font-size: 58px; line-height: 1; color: #fff; text-shadow: var(--ol-big); }
+  .points { font-family: var(--game); font-size: 64px; line-height: 1; color: var(--gold1); text-shadow: var(--ol-big); }
+  .streak { background: linear-gradient(var(--red1), var(--red2)); border: 3px solid var(--navy); border-radius: 999px; padding: 4px 16px; font-family: var(--game); font-size: 20px; color: #fff; text-shadow: var(--ol); box-shadow: 0 4px 0 var(--navy); }
+  .infobox { background: var(--cream); border: 4px solid var(--navy); border-radius: 18px; padding: 10px 14px; font-weight: 800; font-size: 15px; color: var(--navy); max-width: 360px; box-shadow: 0 5px 0 rgba(28,37,65,.4); line-height: 1.5; word-break: keep-all; }
+  .infobox .ans { display: inline-flex; align-items: center; gap: 6px; font-family: var(--game); font-weight: 400; font-size: 19px; }
+  .infobox .ans .lt { width: 28px; height: 28px; font-size: 16px; border-width: 2px; border-radius: 8px; }
+  .infobox p { margin: 6px 0 0; font-size: 14px; color: var(--soft); }
+  .pop { animation: pop .45s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .shake { animation: shake .5s; }
+  @keyframes shake { 20%, 60% { transform: translateX(-10px) rotate(-5deg); } 40%, 80% { transform: translateX(10px) rotate(5deg); } }
+  .rankbig { font-family: var(--game); font-size: 110px; line-height: 1; color: var(--gold1); text-shadow: var(--ol-big); }
+  .rankbig small { font-size: 44px; }
+  .podium { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 360px; }
+  .podium div { display: flex; align-items: center; gap: 10px; background: var(--cream); border: 3px solid var(--navy); border-radius: 16px; padding: 8px 14px; font-weight: 900; font-size: 17px; color: var(--navy); box-shadow: 0 4px 0 rgba(28,37,65,.4); }
+  .podium div .rk { width: 30px; height: 30px; border-radius: 9px; border: 2px solid var(--navy); display: flex; align-items: center; justify-content: center; font-family: var(--game); font-weight: 400; color: #fff; text-shadow: 0 1px 0 var(--navy); }
+  .podium div:nth-child(1) .rk { background: linear-gradient(var(--gold1), var(--gold2)); } .podium div:nth-child(2) .rk { background: linear-gradient(#F4F6FA, #A8B4C8); } .podium div:nth-child(3) .rk { background: linear-gradient(#FFC08A, #C9682A); }
+  .podium div .nm { flex: 1; text-align: left; } .podium div b { font-family: var(--game); font-weight: 400; }
+  .offline { position: fixed; bottom: 0; left: 0; right: 0; background: var(--navy); color: #fff; text-align: center; padding: 10px; font-size: 14px; font-weight: 800; display: none; z-index: 9; }
+  canvas#fx { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<header><span id="hName" class="tag" style="visibility:hidden"></span><span id="hScore" class="tag score" style="visibility:hidden"></span></header>
+<main id="app"></main>
+<div class="offline" id="offline">연결을 다시 시도하는 중이에요…</div>
+
+<script>
+(() => {
+  const app = document.getElementById('app');
+  const LT = ['A', 'B', 'C', 'D'];
+  let pid = localStorage.getItem('sq_pid') || '';
+  let deadline = 0, raf = 0, lastKey = '', ver = 0, pollId = 0;
+
+  const el = (tag, attrs = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+    }
+    for (const k of kids) if (k != null && k !== false && k !== '') n.append(k);
+    return n;
+  };
+  const hue = name => { let h = 0; for (const ch of name) h = (h * 31 + ch.codePointAt(0)) % 360; return h; };
+  const avatar = name => el('span', { class: 'ava', style: `background:hsl(${hue(name)} 70% 55%)`, text: [...name][0] || '?' });
+  const post = (u, body) => fetch(u, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+    .then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || '오류'); return d; });
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (_) {} };
+
+  // ── 꽃가루 ──
+  const fx = document.getElementById('fx'), ctx = fx.getContext('2d');
+  let parts = [];
+  function confetti(n = 110) {
+    const dpr = devicePixelRatio || 1;
+    fx.width = innerWidth * dpr; fx.height = innerHeight * dpr;
+    const colors = ['#FFDF5A', '#ffffff', '#62BEFF', '#FF8A73', '#86E85E'];
+    const start = !parts.length;
+    for (let i = 0; i < n; i++) parts.push({ x: fx.width / 2, y: fx.height * .3, vx: (Math.random() - .5) * 26 * dpr, vy: (Math.random() * -22 - 6) * dpr, s: (8 + Math.random() * 8) * dpr, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: colors[i % colors.length], life: 0, dpr });
+    if (start) requestAnimationFrame(stepFx);
+  }
+  function stepFx() {
+    ctx.clearRect(0, 0, fx.width, fx.height);
+    parts = parts.filter(p => p.life < 160 && p.y < fx.height + 40);
+    for (const p of parts) { p.life++; p.vy += .7 * p.dpr; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.strokeStyle = '#1C2541'; ctx.lineWidth = 2 * p.dpr; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.strokeRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); }
+    if (parts.length) requestAnimationFrame(stepFx); else ctx.clearRect(0, 0, fx.width, fx.height);
+  }
+
+  // ── 입장 ──
+  function showJoin(msg) {
+    pollId++; stopTimer(); lastKey = 'join'; document.body.className = '';
+    document.getElementById('hName').style.visibility = 'hidden';
+    document.getElementById('hScore').style.visibility = 'hidden';
+    const input = el('input', { type: 'text', placeholder: '내 이름', maxlength: '12', autocomplete: 'off', enterkeyhint: 'go' });
+    const err = el('div', { class: 'err', text: msg || '' });
+    const btn = el('button', { class: 'gb gold', style: 'width:100%;margin-top:14px;font-size:28px', text: '입장하기!' });
+    const go = async () => {
+      const name = input.value.trim();
+      if (!name) { err.textContent = '이름을 써 주세요!'; input.classList.add('shake'); setTimeout(() => input.classList.remove('shake'), 500); return; }
+      btn.disabled = true;
+      try { const d = await post('/api/join', { name, kid: localStorage.getItem('mf_token') || '' }); pid = d.pid; localStorage.setItem('sq_pid', pid); ver = 0; poll(); }
+      catch (e) { err.textContent = e.message; btn.disabled = false; }
+    };
+    btn.addEventListener('click', go);
+    input.value = localStorage.getItem('mf_name') || '';
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    app.replaceChildren(el('div', { class: 'center' },
+      el('div', { class: 'logo bounce' }, '말씀 ', el('span', { text: '퀴즈' })),
+      el('div', { class: 'sub', text: '오늘 설교, 얼마나 기억하나요?' }),
+      el('div', { class: 'card', style: 'margin-top:16px' }, el('div', { class: 'ribbon gold', text: '이름 입력' }), input, btn, err)));
+  }
+
+  // ── 서버 연결 ──
+  async function poll() {
+    const my = ++pollId;
+    while (my === pollId) {
+      try {
+        const r = await fetch(`/api/state?v=${ver}&pid=${encodeURIComponent(pid)}`, { cache: 'no-store' });
+        if (!r.ok) throw new Error();
+        const d = await r.json();
+        if (my !== pollId) return;
+        document.getElementById('offline').style.display = 'none';
+        ver = d.v; render(d.state);
+      } catch (_) {
+        if (my !== pollId) return;
+        document.getElementById('offline').style.display = 'block';
+        await sleep(1500);
+      }
+    }
+  }
+  function stopTimer() { cancelAnimationFrame(raf); raf = 0; }
+
+  function render(s) {
+    if (s.phase === 'gone') { pid = ''; localStorage.removeItem('sq_pid'); return showJoin('다시 이름을 써 주세요.'); }
+    deadline = performance.now() + (s.endsIn || 0);
+    const hn = document.getElementById('hName');
+    hn.style.visibility = 'visible'; hn.replaceChildren(avatar(s.name), document.createTextNode(s.name));
+    const hs = document.getElementById('hScore');
+    hs.style.visibility = s.phase === 'lobby' ? 'hidden' : 'visible'; hs.replaceChildren(el('span', { class: 'star', text: '★' }), s.score.toLocaleString());
+
+    const key = [s.phase, s.qIndex, s.myChoice, s.phase === 'reveal' ? s.score : '', s.phase === 'lobby' ? s.title : ''].join('|');
+    if (key === lastKey) { if (s.phase === 'lobby') { const c = document.getElementById('pc'); if (c) c.textContent = `${s.playerCount}명 입장`; } return; }
+    lastKey = key; stopTimer(); document.body.className = '';
+
+    if (s.phase === 'lobby') {
+      app.replaceChildren(el('div', { class: 'center' },
+        el('div', { class: 'logo bounce', style: 'font-size:44px' }, '입장 ', el('span', { text: '완료!' })),
+        el('div', { class: 'card' }, el('div', { class: 'ribbon', text: s.title || '오늘의 말씀 퀴즈' }),
+          el('div', { style: 'display:flex;flex-direction:column;align-items:center;gap:10px' },
+            (() => { const av = avatar(s.name); av.style.cssText += ';width:64px;height:64px;font-size:30px;border-width:4px;margin-top:6px'; return av; })(),
+            el('div', { class: 'g', style: 'font-size:28px;color:var(--navy)', text: s.name }),
+            el('div', { class: 'sub dark', text: '큰 화면에 내 이름이 보이나요?' }),
+            el('div', { class: 'dots' }, el('span'), el('span'), el('span')))),
+        el('div', { class: 'pill' }, el('span', { id: 'pc', text: `${s.playerCount}명 입장` }))));
+      return;
+    }
+    if (s.phase === 'ready') {
+      const num = el('div', { class: 'countdown' });
+      app.replaceChildren(el('div', { class: 'center' },
+        el('div', { class: 'card', style: 'padding-top:24px' }, el('div', { class: 'ribbon', text: `문제 ${s.qIndex + 1} / ${s.total}` }), el('div', { class: 'g', style: 'font-size:22px;color:var(--navy);line-height:1.4;word-break:keep-all', text: s.question.q })),
+        el('div', { class: 'sub', text: '문제를 읽어요! 곧 보기가 나와요' }), num));
+      let last = -1;
+      const tick = () => {
+        const left = Math.max(0, deadline - performance.now()), n = Math.ceil(left / 1000);
+        if (n !== last) { last = n; num.textContent = n || 'GO!'; num.classList.remove('zoom'); void num.offsetWidth; num.classList.add('zoom'); }
+        if (left > 0) raf = requestAnimationFrame(tick);
+      };
+      tick(); return;
+    }
+    if (s.phase === 'question') {
+      const fill = el('i'), label = el('b'), bar = el('div', { class: 'tbar' }, fill, label);
+      const locked = s.myChoice !== null && s.myChoice !== undefined;
+      const grid = el('div', { class: 'choices' + (locked ? ' locked' : '') });
+      s.question.choices.forEach((c, i) => {
+        const b = el('button', { class: 'gb choice' + (s.myChoice === i ? ' mine' : '') }, el('span', { class: 'lt', text: LT[i] }), el('span', { text: c }));
+        if (!locked) b.addEventListener('click', () => answer(i, grid, b));
+        grid.append(b);
+      });
+      app.replaceChildren(el('div', { class: 'qtop' }, el('div', { class: 'qcard', text: s.question.q })), bar,
+        locked ? el('div', { class: 'sent' }, el('b', { text: '제출 완료!' }), el('span', { class: 'sub', text: '다른 친구들을 기다리는 중…' })) : '',
+        grid);
+      const tick = () => {
+        const left = Math.max(0, deadline - performance.now());
+        fill.style.transform = `scaleX(${s.limitMs ? left / s.limitMs : 0})`; label.textContent = Math.ceil(left / 1000) + '초'; bar.classList.toggle('hurry', left < 3000);
+        if (left > 0) raf = requestAnimationFrame(tick);
+      };
+      tick(); return;
+    }
+    if (s.phase === 'reveal') {
+      const r = s.result || {};
+      const answered = r.choice !== null && r.choice !== undefined;
+      const ai = s.question.answer;
+      document.body.className = r.correct ? 'ok' : 'no';
+      app.replaceChildren(el('div', { class: 'center' },
+        el('div', { class: 'medal ' + (r.correct ? 'ok pop' : 'no shake'), text: r.correct ? '✓' : (answered ? '✕' : '!') }),
+        el('div', { class: 'verdict pop', text: r.correct ? '정답!' : (answered ? '아쉬워요!' : '시간 초과!') }),
+        r.correct && el('div', { class: 'points pop', style: 'animation-delay:.15s', text: '+' + r.points.toLocaleString() }),
+        r.correct && s.mode === 'rank' && r.order && el('div', { class: 'sub', text: `${r.order}번째로 맞혔어요! (${(r.ms / 1000).toFixed(2)}초)` }),
+        r.correct && r.streak >= 2 && el('div', { class: 'streak pop', style: 'animation-delay:.3s', text: `🔥 ${r.streak}연속 정답!` }),
+        (!r.correct || s.question.explain) && el('div', { class: 'infobox' },
+          !r.correct && el('div', { class: 'ans' }, '정답 ', el('span', { class: 'lt', text: LT[ai] }), s.question.choices[ai]),
+          s.question.explain && el('p', { text: s.question.explain })),
+        el('div', { class: 'pill', text: `지금 ${s.rank}등 / ${s.playerCount}명` })));
+      if (r.correct) { confetti(); buzz(60); } else buzz([80, 60, 80]);
+      return;
+    }
+    if (s.phase === 'board') {
+      if (s.rank <= 3) document.body.className = 'gold';
+      app.replaceChildren(el('div', { class: 'center' },
+        el('div', { class: 'card', style: 'padding:30px 18px 20px' }, el('div', { class: 'ribbon gold', text: '현재 순위' }),
+          el('div', { class: 'rankbig pop' }, String(s.rank), el('small', { text: '등' })),
+          el('div', { class: 'g', style: 'font-size:24px;color:var(--navy);margin-top:6px' }, el('span', { class: 'star', text: '★', style: 'vertical-align:3px;margin-right:6px' }), s.score.toLocaleString() + '점')),
+        el('div', { class: 'sub', text: s.rank === 1 ? '1등을 지켜요! 👑' : '다음 문제에서 역전해요! 💪' }),
+        s.phaseMs ? el('div', { class: 'pill', text: `${Math.max(1, Math.ceil((s.endsIn || 0) / 1000))}초 뒤 다음 문제!` }) : ''));
+      return;
+    }
+    if (s.phase === 'final') {
+      document.body.className = 'gold';
+      const pod = el('div', { class: 'podium' });
+      (s.top || []).forEach((t, i) => pod.append(el('div', {}, el('span', { class: 'rk', text: i + 1 }), el('span', { class: 'nm', text: t.name }), el('b', { text: t.score.toLocaleString() }))));
+      app.replaceChildren(el('div', { class: 'center' },
+        el('div', { class: 'medal gold pop', text: s.rank <= 3 ? '👑' : '★' }),
+        el('div', { class: 'verdict', text: `최종 ${s.rank}등!` }),
+        el('div', { class: 'pill' }, el('span', { class: 'star', text: '★' }), ` ${s.score.toLocaleString()}점`),
+        pod,
+        s.xpGain ? el('div', { class: 'pill', style: 'margin-top:10px' }, `말씀 친구 경험치 +${s.xpGain}!`) : '',
+        el('div', { class: 'sub', text: s.linked ? '오늘 말씀 기억하며 한 주 승리해요!' : '말씀 친구에 먼저 들어가 있으면 퀴즈 점수가 경험치가 돼요!' }),
+        el('a', { class: 'gb', href: '/', style: 'display:block;text-align:center;text-decoration:none;margin-top:14px', text: '내 말씀 친구 보러 가기' })));
+      if (s.rank <= 3) confetti(200);
+    }
+  }
+
+  async function answer(i, grid, btn) {
+    buzz(30);
+    grid.classList.add('locked'); btn.classList.add('mine');
+    grid.querySelectorAll('button').forEach(b => b.disabled = true);
+    try { await post('/api/answer', { pid, choice: i }); } catch (_) { /* 시간 초과 등: 서버 상태가 화면을 갱신 */ }
+  }
+
+  pid ? poll() : showJoin();
+})();
+</script>
+</body>
+</html>

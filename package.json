@@ -1,0 +1,13 @@
+{
+  "name": "malsseum-friend",
+  "version": "3.0.0",
+  "private": true,
+  "description": "소년부 설교 퀴즈 + 말씀 친구 키우기",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

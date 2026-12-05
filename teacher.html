@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>말씀 친구 · 선생님</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#1C2541;--sky1:#6FD0FF;--sky2:#2E86E6;--cream:#FFF6DE;--paper:#FFFBF0;--gold1:#FFDF5A;--gold2:#F5A300;--green1:#86E85E;--green2:#2DA53C;--red1:#FF8A73;--red2:#D9372D;--blue1:#62BEFF;--blue2:#1D72D8;--ink:#2B2440;--soft:#6E6482;--line:#E2CC95;--game:"Jua","Gowun Dodum",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font:15px/1.55 "Gowun Dodum","Apple SD Gothic Neo",sans-serif;color:var(--ink);min-height:100vh;background:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 20px,transparent 20px 40px),linear-gradient(180deg,var(--sky1),var(--sky2) 85%);background-attachment:fixed}
+button,input,textarea,select{font:inherit;color:inherit}
+.ol{color:#fff;text-shadow:2px 0 0 var(--navy),-2px 0 0 var(--navy),0 2px 0 var(--navy),0 -2px 0 var(--navy),1.5px 1.5px 0 var(--navy),-1.5px 1.5px 0 var(--navy),1.5px -1.5px 0 var(--navy),-1.5px -1.5px 0 var(--navy),0 4px 0 var(--navy)}
+.gb{--c1:var(--blue1);--c2:var(--blue2);border:3px solid var(--navy);border-radius:14px;padding:8px 16px;min-height:44px;font:17px var(--game);color:#fff;cursor:pointer;background:linear-gradient(var(--c1),var(--c2));box-shadow:inset 0 3px 0 rgba(255,255,255,.5),inset 0 -5px 0 rgba(0,0,0,.15),0 4px 0 var(--navy);text-shadow:0 2px 0 var(--navy);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.gb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+.gb:disabled{filter:grayscale(.7);cursor:default}
+.gb.gold{--c1:var(--gold1);--c2:var(--gold2)}.gb.green{--c1:var(--green1);--c2:var(--green2)}.gb.red{--c1:var(--red1);--c2:var(--red2)}.gb.cream{--c1:#fff;--c2:#F4E4B8;color:var(--navy);text-shadow:none}
+.gb.sm{min-height:34px;padding:3px 10px;font-size:14px;border-radius:10px;box-shadow:0 3px 0 var(--navy)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.card{background:var(--cream);border:4px solid var(--navy);border-radius:22px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.85),0 6px 0 rgba(28,37,65,.35);padding:18px}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.top h1{font:30px var(--game);margin:0}
+.top .sp{flex:1}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:3px solid var(--navy);border-radius:14px;background:var(--cream);font:18px var(--game);color:var(--navy);padding:6px 16px;cursor:pointer;box-shadow:0 4px 0 rgba(28,37,65,.35);min-height:44px}
+.tabs button.on{background:linear-gradient(var(--gold1),var(--gold2));color:#fff;text-shadow:0 2px 0 var(--navy)}
+h2{font:22px var(--game);margin:0 0 8px;color:var(--navy)}
+h3{font:18px var(--game);margin:18px 0 8px;color:var(--navy)}
+.note{color:var(--soft);font-size:14px;margin:0 0 10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+textarea,input[type=text],input:not([type]),select{width:100%;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;min-height:40px}
+textarea{resize:vertical;line-height:1.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.msg{font-weight:700;min-height:1.4em;margin-top:8px}
+.msg.ok{color:var(--green2)}.msg.bad{color:var(--red2)}
+.drop{border:3px dashed var(--line);border-radius:16px;padding:16px;text-align:center;background:#fff;cursor:pointer}
+.drop.over{border-color:var(--blue2);background:#EAF6FF}
+.it{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.it .h{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.it .h b{font:16px var(--game);color:var(--blue2);white-space:nowrap}
+.x{border:0;background:none;color:var(--red2);font-size:18px;cursor:pointer;min-width:34px;min-height:34px}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ch label{display:flex;gap:6px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:2px 6px}
+.ch label.ans{border-color:var(--green2);background:#E9F9E1}
+.ch input[type=radio]{accent-color:var(--green2);width:18px;height:18px;flex:none}
+.ch input[type=text]{border:0;background:none;min-height:34px;padding:4px}
+.mrow{display:grid;grid-template-columns:34px minmax(0,1.6fr) minmax(0,1fr);gap:6px;align-items:center;margin-bottom:6px}
+.mrow span{font:17px var(--game);text-align:center}
+.crow{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr) 34px;gap:6px;align-items:center;margin-bottom:6px}
+.stick{position:sticky;bottom:0;padding:12px 0 0;background:linear-gradient(transparent,var(--cream) 30%)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:8px;border-bottom:1px solid #F0E3BF;text-align:left;vertical-align:middle}
+th{font:15px var(--game);color:var(--navy);background:#FFF1C8;white-space:nowrap}
+td select{min-height:34px;padding:2px 6px;width:auto}
+.tbl{overflow-x:auto}
+.cls{display:flex;gap:6px;margin-bottom:6px}
+.artgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.slot{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px;text-align:center;font:14px var(--game)}
+.slot svg{width:100%;height:auto;display:block;border-radius:8px}
+.slot label{display:block;margin-top:4px;cursor:pointer;color:#fff;background:var(--blue2);border:2px solid var(--navy);border-radius:8px;padding:2px}
+.slot button{margin-top:4px;width:100%;border:2px solid var(--navy);border-radius:8px;background:#fff;cursor:pointer;font:13px var(--game)}
+.share{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.share #qr{background:#fff;padding:8px;border-radius:12px;border:3px solid var(--navy)}
+.url{font:20px var(--game);color:var(--blue2);word-break:break-all}
+#login{max-width:380px;margin:12vh auto;text-align:center}
+.pill{display:inline-block;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:0 10px;font:14px var(--game);color:var(--navy)}
+@media (max-width:560px){.mrow{grid-template-columns:30px minmax(0,1fr)}.mrow input:last-child{grid-column:2}.ch{grid-template-columns:1fr}.artgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="login">
+    <h2 style="font-size:28px">말씀 친구 · 선생님</h2>
+    <p class="note">관리자 비밀번호로 들어가요. (말씀 퀴즈 관리자와 같아요)</p>
+    <input id="pw" type="password" placeholder="비밀번호" aria-label="관리자 비밀번호" style="text-align:center;font-size:18px">
+    <button class="gb gold" id="loginBtn" style="width:100%;margin-top:10px">들어가기</button>
+    <div class="msg bad" id="loginMsg"></div>
+  </div>
+
+  <div id="main" hidden>
+    <div class="top">
+      <h1 class="ol">말씀 친구 · 선생님</h1><span class="sp"></span>
+      <a class="gb gold" href="/admin">주일 퀴즈 진행하기 ›</a>
+      <a class="gb cream" href="/" target="_blank" rel="noopener">아이 화면 보기</a>
+      <button class="gb cream" id="logoutBtn">나가기</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button data-tab="week" class="on">① 이번 주 설교</button>
+      <button data-tab="kids">② 반 · 아이들</button>
+      <button data-tab="art">③ 캐릭터 그림</button>
+      <button data-tab="share">④ 아이들에게 알리기</button>
+    </div>
+
+    <!-- ① 이번 주 설교 -->
+    <section data-pane="week">
+      <div class="grid2">
+        <div class="card">
+          <h2>설교 올리기</h2>
+          <p class="note">한 번 올리면 <b>주일 퀴즈 10문제 · 한 주 미션 7개 · 말씀 퍼즐 구절 · 가로세로 낱말</b>이 한꺼번에 만들어져요. 오른쪽에서 확인·수정한 뒤 <b>적용</b>을 누르세요.</p>
+          <div class="drop" id="drop" tabindex="0" role="button" aria-label="설교 파일 올리기">📄 설교 파일을 끌어다 놓거나 눌러서 고르기<br><span class="note">PDF · Word(.docx) · 한글(.hwpx) · 텍스트</span><input type="file" id="file" accept=".pdf,.docx,.hwpx,.txt,.md" hidden></div>
+          <textarea id="sermon" rows="8" placeholder="또는 설교 원고를 여기에 붙여 넣으세요" style="margin-top:10px"></textarea>
+          <div class="row" style="margin-top:10px">
+            <button class="gb gold" id="aiBtn" hidden>✨ AI로 한 번에 만들기</button>
+            <button class="gb cream" id="copyBtn">Claude 채팅용 요청문 복사</button>
+          </div>
+          <div class="msg" id="aiMsg"></div>
+          <details id="codeBox" style="margin-top:6px"><summary style="cursor:pointer;font:16px var(--game);color:var(--blue2)">Claude 채팅에서 받은 코드 붙여넣기</summary>
+            <textarea id="code" rows="5" placeholder='{"title": ..., "questions": [...], "missions": [...]}' style="margin-top:8px"></textarea>
+            <button class="gb" id="parseBtn" style="width:100%;margin-top:8px">코드 읽어서 오른쪽에 채우기</button>
+          </details>
+          <div class="msg" id="codeMsg"></div>
+        </div>
+        <div class="card" id="editor">
+          <h2>이번 주 내용 <span class="pill" id="edState">지금 적용된 내용</span></h2>
+          <div class="row"><input id="eTitle" placeholder="설교 제목" aria-label="설교 제목" style="flex:2"><input id="ePassage" placeholder="본문 (예: 야고보서 1:2-5)" aria-label="성경 본문" style="flex:1.4"></div>
+          <h3>주일 퀴즈 · 말씀 버블 (<span id="qN">0</span>문제)</h3>
+          <p class="note">초록색이 정답이에요. 주일 퀴즈에 쓰이고, 한 주 동안 ‘말씀 버블’ 게임에도 나와요.</p>
+          <div id="eQ"></div><button class="gb cream sm" id="qAdd">＋ 문제 추가</button>
+          <h3>한 주 미션 (월~일)</h3><div id="eM"></div>
+          <h3>말씀 퍼즐 구절</h3><p class="note">한 판에 한 구절씩 돌아가며 나와요. (최대 5개)</p><div id="eV"></div><button class="gb cream sm" id="vAdd">＋ 구절 추가</button>
+          <h3>가로세로 낱말 (<span id="cN">0</span>개 · 이 중 10개가 나와요)</h3><p class="note">2~6글자 한글 낱말. 같은 글자가 들어간 낱말이 많을수록 잘 엇갈려요.</p><div id="eC"></div><button class="gb cream sm" id="cAdd">＋ 낱말 추가</button>
+          <div class="stick"><button class="gb green" id="applyBtn" style="width:100%;font-size:20px">이번 주로 적용하기</button><div class="msg" id="applyMsg"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 반 · 아이들 -->
+    <section data-pane="kids" hidden>
+      <div class="grid2" style="grid-template-columns:minmax(0,300px) minmax(0,1fr)">
+        <div class="card">
+          <h2>반 목록</h2><p class="note">아이들이 처음 들어올 때 고르는 반이에요.</p>
+          <div id="clsList"></div>
+          <div class="row"><button class="gb cream sm" id="clsAdd">＋ 반 추가</button><button class="gb green sm" id="clsSave">저장</button></div>
+          <div class="msg" id="clsMsg"></div>
+        </div>
+        <div class="card">
+          <h2>아이들 <span class="pill" id="kidN"></span></h2>
+          <p class="note">숫자 4자리를 잊은 아이는 <b>숫자 바꾸기</b>로 새로 정해 주세요. 이번 주 미션은 월~일 중 한 날 수예요.</p>
+          <div class="row" style="margin-bottom:8px"><select id="kidFilter" aria-label="반으로 보기" style="max-width:180px"></select></div>
+          <div class="tbl"><table><thead><tr><th>이름</th><th>반</th><th>친구</th><th>★</th><th>이번 주</th><th>연속</th><th></th></tr></thead><tbody id="kidRows"></tbody></table></div>
+          <div class="msg" id="kidMsg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 캐릭터 그림 -->
+    <section data-pane="art" hidden>
+      <div class="card">
+        <h2>캐릭터 그림 바꾸기</h2>
+        <p class="note">직접 그린 그림이나 <b>앱 사용이 허락된</b> 일러스트를 단계별로 올리면 모든 아이 화면에서 그 그림으로 바뀌어요. 배경이 투명한 PNG가 가장 잘 어울려요.</p>
+        <div class="row"><select id="artType" aria-label="바꿀 캐릭터" style="max-width:260px"></select>
+          <label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="artBg" checked style="width:20px;height:20px;accent-color:var(--green2)"> 단색 배경 자동으로 지우기</label></div>
+        <div class="artgrid" id="artGrid"></div>
+        <div class="msg" id="artMsg"></div>
+      </div>
+    </section>
+
+    <!-- ④ 알리기 -->
+    <section data-pane="share" hidden>
+      <div class="card">
+        <h2>아이들에게 알리기</h2>
+        <p class="note">이 주소를 단톡방에 보내거나 QR을 보여 주세요. 아이들은 <b>반 · 이름 · 숫자 4자리</b>로 들어오고, 휴대폰의 ‘홈 화면에 추가’를 하면 앱처럼 쓸 수 있어요.</p>
+        <div class="share"><div id="qr"></div><div><div class="url" id="appUrl"></div><button class="gb cream sm" id="copyUrl" style="margin-top:8px">주소 복사</button>
+          <p class="note" style="margin-top:12px">주일 퀴즈 주소: <b id="quizUrl"></b><br>말씀 친구에 들어가 있는 아이가 퀴즈를 하면, 퀴즈가 끝날 때 맞힌 개수만큼 경험치(최대 30)를 자동으로 받아요.</p></div></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h2>자료 백업</h2>
+        <p class="note">아이들 기록·반·이번 주 내용·그림을 파일 하나로 내려받거나, 그 파일로 되살려요. 서버를 옮길 때(노트북 → 클라우드)도 이걸 써요.</p>
+        <div class="row"><button class="gb cream" id="expBtn">백업 파일 내려받기</button><label class="gb cream" style="cursor:pointer">백업 파일로 되살리기<input type="file" id="impFile" accept=".json,application/json" hidden></label></div>
+        <div class="msg" id="bakMsg"></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+/* ── 캐릭터 일러스트 (SVG 200x200, 바닥 y≈176) ── */
+const OL='#2B2B33';
+const O=`stroke="${OL}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+const O2=`stroke="${OL}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
+const BO=`stroke="#6B4A2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
+const FO=`stroke="#8A3B14" stroke-width="1.6" stroke-linejoin="round"`;
+const L=O,L2=O2; /* 공용(순위·게임 아이콘) */
+const rng=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
+const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gGlow"><stop offset="0" stop-color="#FFE9A0" stop-opacity=".95"/><stop offset="1" stop-color="#FFE9A0" stop-opacity="0"/></radialGradient>
+<linearGradient id="gFlameY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB13B"/><stop offset=".55" stop-color="#FFD45A"/><stop offset="1" stop-color="#FFE98A"/></linearGradient>
+<linearGradient id="gFlameO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F47A2A"/><stop offset="1" stop-color="#FFC040"/></linearGradient>
+<linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8EE4FA"/><stop offset=".6" stop-color="#3AA6DE"/><stop offset="1" stop-color="#1E6AB0"/></linearGradient>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FDDFB"/><stop offset="1" stop-color="#E4F7FF"/></linearGradient>
+<linearGradient id="gSkyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9AA8B6"/><stop offset="1" stop-color="#C9D2DA"/></linearGradient>
+<linearGradient id="gLeaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BC24A"/><stop offset="1" stop-color="#178A3E"/></linearGradient>
+<radialGradient id="gApple" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF7A6A"/><stop offset=".55" stop-color="#E3191E"/><stop offset="1" stop-color="#B5121A"/></radialGradient>
+</defs></svg>`;
+
+const HS={sk:'#FAD3B0',sks:'#EDB089',sko:'#B8744F',hr:'#5C3520',hrl:'#8A5734',hro:'#3B2013'};
+const so=c=>`stroke="${c}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
+/* 공용 조각 */
+const leaf=(x,y,a,s,c,mid=1)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0C${s*.3} ${-s*.44} ${s*.88} ${-s*.4} ${s} 0C${s*.88} ${s*.4} ${s*.3} ${s*.44} 0 0Z" fill="${c}"/>${mid?`<path d="M${s*.14} ${s*.03}Q${s*.5} ${-s*.13} ${s*.84} ${-s*.03}" stroke="#fff" stroke-opacity=".8" stroke-width="${Math.max(1.1,s*.055)}" fill="none" stroke-linecap="round"/>`:''}</g>`;
+const feather=(x,y,a,l,w,c,ol=FO)=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 0C${l*.28} ${-w} ${l*.78} ${-w*.55} ${l} 0C${l*.78} ${w*.55} ${l*.28} ${w} 0 0Z" fill="${c}" ${ol}/>`;
+const apple=(x,y,r)=>`<g transform="translate(${x} ${y})"><path d="M0 ${-r*.72}q${r*.12} ${-r*.5} ${r*.4} ${-r*.66}" stroke="#7A3E12" stroke-width="${r*.18}" fill="none" stroke-linecap="round"/><path d="M0 ${-r*.68}C${r*.5} ${-r*1.08} ${r*1.18} ${-r*.66} ${r*1.06} ${r*.1}C${r*.96} ${r*.84} ${r*.4} ${r*1.06} 0 ${r*.86}C${-r*.4} ${r*1.06} ${-r*.96} ${r*.84} ${-r*1.06} ${r*.1}C${-r*1.18} ${-r*.66} ${-r*.5} ${-r*1.08} 0 ${-r*.68}Z" fill="#E3191E"/><path d="M${-r*.2} ${-r*.66}C${-r*.7} ${-r*.9} ${-r*1.12} ${-r*.5} ${-r*1.06} ${r*.1}C${-r*.96} ${r*.84} ${-r*.4} ${r*1.06} 0 ${r*.86}C${-r*.5} ${r*.6} ${-r*.7} ${0} ${-r*.2} ${-r*.66}Z" fill="#C2141B"/><ellipse cx="${r*.4}" cy="${-r*.22}" rx="${r*.38}" ry="${r*.26}" fill="#F26B5B" transform="rotate(-20 ${r*.4} ${-r*.22})"/></g>`;
+const spark=(x,y,s,c='#fff')=>`<path d="M${x} ${y-s}Q${x+s*.18} ${y-s*.18} ${x+s} ${y}Q${x+s*.18} ${y+s*.18} ${x} ${y+s}Q${x-s*.18} ${y+s*.18} ${x-s} ${y}Q${x-s*.18} ${y-s*.18} ${x} ${y-s}Z" fill="${c}"/>`;
+const flameW=(x,y,s,a,c='#F47A2A')=>`<path transform="translate(${x} ${y}) rotate(${a}) scale(${s})" d="M0 0C-5-4-4-10 0-14C1-9 6-8 6-3C6 1 3 2 0 0Z" fill="${c}" opacity=".9"/>`;
+
+/* ── 1) 새싹 → 사과나무 (외곽선 없는 플랫 일러스트) ── */
+const LEAFC=[['#7BC24A','#178A3E'],['#B3B54E','#6F8A30'],['#CFAE62','#8C6A33']];
+function crown(cx,cy,rx,ry,n,smin,smax,m,seed){
+  const R=rng(seed),[cl,cd]=LEAFC[m];let dark='',light='';
+  for(let i=0;i<n;i++){
+    const t=R()*Math.PI*2,f=.18+Math.sqrt(R())*.8,x=cx+Math.cos(t)*rx*f,y=cy+Math.sin(t)*ry*f;
+    let a=Math.atan2(y-cy,x-cx)*180/Math.PI+(R()-.5)*50;
+    if(m)a=a+(90-a)*.22*m;
+    const s=smin+R()*(smax-smin),l=leaf(x,y,a,s,R()<.45?cd:cl);
+    if(R()<.4)dark+=l;else light+=l;
+  }
+  return dark+light;
+}
+function grass(cx,w,m){return `<path d="M${cx-w} 178Q${cx-w*.5} 164 ${cx} 167Q${cx+w*.55} 163 ${cx+w} 177Q${cx+w*.8} 188 ${cx+w*.3} 186Q${cx} 192 ${cx-w*.5} 187Q${cx-w*1.02} 187 ${cx-w} 178Z" fill="${m===2?'#9AA05A':'#6AB023'}"/><path d="M${cx-w*.7} 172Q${cx} 164 ${cx+w*.7} 172" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none" stroke-linecap="round"/>`}
+function plant(st,m){
+  const [cl,cd]=LEAFC[m];
+  if(st===0)return `${grass(100,52,m)}<g transform="translate(100 176) scale(1.45) translate(-100 -176)"><ellipse cx="100" cy="170" rx="34" ry="10" fill="#7A4A26"/><path d="M70 168Q100 158 130 168" stroke="#9A6436" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g transform="rotate(-18 100 160)"><ellipse cx="100" cy="160" rx="14" ry="10" fill="#D9A15B"/><path d="M100 150a14 10 0 0 1 0 20Z" fill="#B97F3C"/><path d="M96 152q4 4 2 10" stroke="#8A5A2B" stroke-width="1.6" fill="none"/></g>
+    <path d="M103 152Q101 142 105 134" stroke="#3E8E2A" stroke-width="3" fill="none" stroke-linecap="round"/>${leaf(105,135,-160,15,cd)}${leaf(105,134,-25,17,cl)}</g>`;
+  if(st===1)return `${grass(100,58,m)}<g transform="translate(100 176) scale(1.35) translate(-100 -176)"><path d="M100 176C101 164 97 152 100 132" stroke="#3E8E2A" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    ${leaf(100,160,196+(m?14:0),30,cd)}${leaf(100,150,-18+(m?28:0),34,cl)}${leaf(100,133,-118+(m?30:0),20,cd)}${leaf(100,133,-62+(m?30:0),22,cl)}</g>`;
+  if(st===2){
+    let o=grass(100,64,m)+`<path d="M95 178C97 158 97 136 98 112L102 112C103 136 103 158 107 178Z" fill="#8B4A1C"/><path d="M97 176C98 156 99 136 99 116" stroke="#A65E2A" stroke-width="2" fill="none"/>`;
+    o+=`<path d="M99 138Q86 128 74 118M101 128Q114 118 126 112M100 116Q99 100 100 84" stroke="#8B4A1C" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    o+=crown(100,96,42,32,40,16,23,m,7);
+    if(m<2)[[74,90],[124,84],[98,70],[112,108],[82,110]].forEach(([x,y])=>{for(let i=0;i<5;i++){const a=i*72*Math.PI/180;o+=`<circle cx="${x+Math.cos(a)*3.6}" cy="${y+Math.sin(a)*3.6}" r="3.4" fill="#FFF3F6"/>`}o+=`<circle cx="${x}" cy="${y}" r="2.2" fill="#FFB3C6"/>`});
+    return o;
+  }
+  let o=grass(100,82,m);
+  o+=`<path d="M88 172C92 150 93 128 94 106L106 106C107 128 108 150 112 172C118 176 126 178 134 180L66 180C74 178 82 176 88 172Z" fill="#8B4A1C"/><path d="M93 172C95 150 96 128 97 110" stroke="#A65E2A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M104 160q3-12 1-22M102 132q2-8 0-14" stroke="#6E3812" stroke-width="1.6" fill="none"/>`;
+  o+=`<g stroke="#8B4A1C" fill="none" stroke-linecap="round"><path d="M97 124Q76 110 56 96" stroke-width="6"/><path d="M103 116Q124 98 144 88" stroke-width="6"/><path d="M100 108Q101 82 100 54" stroke-width="5"/><path d="M98 132Q82 128 64 124" stroke-width="4"/><path d="M102 128Q122 122 142 118" stroke-width="4"/><path d="M72 104Q70 92 76 80" stroke-width="3"/><path d="M128 96Q134 84 128 72" stroke-width="3"/></g>`;
+  o+=crown(100,80,66,50,78,18,28,m,11);
+  o+=`<g stroke="#8B4A1C" fill="none" stroke-linecap="round" stroke-width="2.5"><path d="M64 112q-4 6-6 10"/><path d="M138 104q4 6 6 12"/><path d="M100 64q-2 6 0 10"/></g>`;
+  const ap=[[58,124,12],[146,118,13],[78,72,10],[124,66,10],[100,104,9],[152,82,9],[46,90,9]];
+  (m===2?ap.slice(0,2):m===1?ap.slice(0,5):ap).forEach(([x,y,r])=>o+=apple(x,y,r));
+  if(m===2)o+=apple(62,174,8)+apple(140,176,8);
+  return o;
+}
+
+/* ── 2) 병아리 → 봉황 ── */
+function bird(st,m){
+  if(st===0)return `${grass(100,54,m)}<ellipse cx="100" cy="176" rx="30" ry="5" fill="#000" opacity=".12"/>
+    <g transform="rotate(${m?8:-4} 100 172)"><path d="M100 104C124 104 134 136 134 150C134 166 120 174 100 174S66 166 66 150C66 136 76 104 100 104Z" fill="#FFF6E3" ${BO}/>
+    <path d="M118 112C130 124 134 140 134 150C134 166 120 174 100 174C118 166 126 150 122 132C120 124 118 116 118 112Z" fill="#F1DEC0"/>
+    ${[[86,126,3],[112,120,2.4],[118,152,3],[84,158,2.4],[100,140,2]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#E2C48E"/>`).join('')}
+    <path d="M72 130l8-5 6 7 8-9 7 8 8-8 7 7 8-4" stroke="#6B4A2B" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+    <ellipse cx="88" cy="118" rx="7" ry="4" fill="#fff" opacity=".9" transform="rotate(-30 88 118)"/></g>`;
+  if(st===1){
+    const eye=m===0?`<circle cx="88" cy="104" r="3.6" fill="${OL}"/><circle cx="89.3" cy="102.6" r="1.2" fill="#fff"/>`:m===1?`<path d="M84 105q4 2 8 0" stroke="${OL}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`:`<path d="M84 103q4-3 8 0" stroke="${OL}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M86 108q2 5 0 7q-2-2 0-7Z" fill="#7FD3FF"/>`;
+    return `${grass(100,56,m)}<ellipse cx="100" cy="176" rx="32" ry="5" fill="#000" opacity=".12"/>
+    <path d="M92 168v8m-5 0h10M108 168v8m-5 0h10" stroke="#F08A00" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="102" cy="142" r="30" fill="#FFE066" ${BO}/><path d="M126 126C134 142 128 164 108 170C124 158 128 142 126 126Z" fill="#F5C211"/>
+    <path d="M110 140C124 136 130 146 126 156C118 158 110 152 110 140Z" fill="#F5C211" ${BO}/>
+    <circle cx="96" cy="108" r="20" fill="#FFE066" ${BO}/><path d="M110 96C116 104 114 118 104 124C110 114 110 104 110 96Z" fill="#F5C211"/>
+    <path d="M94 89q-2-10 6-12q0 8-6 12Zm0 0q-8-6-4-14q6 6 4 14Z" fill="#FFE066" ${BO}/>
+    <path d="M78 108l-9 3 9 4Z" fill="#FF9A1F" ${BO}/>${eye}<ellipse cx="86" cy="113" rx="4" ry="2.4" fill="#FFB3A0" opacity=".7"/>`;
+  }
+  if(st===2){
+    const eye=m===2?`<path d="M74 98q4-3 7 0" stroke="${OL}" stroke-width="2.2" fill="none"/>`:`<circle cx="77" cy="98" r="3" fill="${OL}"/><circle cx="78" cy="97" r="1" fill="#fff"/>`;
+    let o=`${grass(100,60,m)}<ellipse cx="100" cy="177" rx="34" ry="5" fill="#000" opacity=".12"/>`;
+    o+=feather(122,130,18,54,9,'url(#gFlameY)')+feather(122,132,34,48,8,'#F47A2A')+feather(120,128,4,46,8,'#E2482B');
+    o+=`<path d="M96 146l-2 26m-5 2h10M108 146l2 26m-5 2h10" stroke="#C9781E" stroke-width="3" stroke-linecap="round"/>`;
+    o+=`<path d="M72 100C70 86 82 80 90 84C100 88 98 104 104 112C118 110 132 118 128 134C124 148 104 152 92 146C78 140 74 124 76 112Z" fill="#F7A42B" ${FO}/>`;
+    o+=`<path d="M84 118C88 132 98 142 110 144C100 146 88 140 82 128Z" fill="#FFD25A"/>`;
+    o+=`<path d="M100 118C112 112 126 116 130 126C122 134 108 134 98 128Z" fill="#F47A2A" ${FO}/>`+feather(112,126,m?40:20,26,6,'#E2482B')+feather(110,130,m?52:34,22,5,'#F47A2A');
+    o+=feather(84,84,-120,18,5,'#E2482B')+feather(86,84,-95,20,5,'#F47A2A')+feather(88,86,-70,16,4,'#FFB13B');
+    o+=`<path d="M72 98l-10 3 10 4Z" fill="#F3D9A0" ${FO}/>${eye}`;
+    if(m===0)o+=flameW(150,150,1.1,30)+flameW(60,140,.9,-30,'#FFB13B')+spark(160,100,5)+spark(48,104,4);
+    return o;
+  }
+  const dr=m*10;
+  let o=m===0?`<circle cx="104" cy="92" r="90" fill="url(#gGlow)"/>`:'';
+  o+=`<path d="M116 108C122 140 100 160 62 168C42 172 24 168 12 176C32 182 62 184 86 178C116 170 132 148 128 112Z" fill="url(#gFlameY)" ${FO}/>`;
+  o+=`<path d="M120 110C138 138 144 166 122 194C140 190 156 170 154 146C152 128 140 116 130 106Z" fill="url(#gFlameO)" ${FO}/>`;
+  o+=`<path d="M114 112C112 136 96 148 74 154C92 160 112 156 124 140C130 130 128 118 124 110Z" fill="#FFE07A"/>`;
+  o+=flameW(20,172,1.3,-60,'#FFB13B')+flameW(124,192,1.2,170)+flameW(156,150,1,40,'#FFC040');
+  [[118,106,95,34,7,'#E2482B'],[120,106,75,30,6,'#F47A2A'],[116,108,112,30,6,'#F7A42B'],[122,104,58,26,6,'#E2482B']].forEach(a=>o+=feather(...a));
+  o+=`<path d="M98 84C82 82 60 88 40 ${98+dr}C54 ${104+dr} 74 102 94 98Z" fill="#F7A42B" ${FO}/>`;
+  for(let i=0;i<6;i++)o+=feather(46+i*8,98+dr*.6-i*1.5,150+i*7+dr,30+i*2,6,i%2?'#F47A2A':'#E2482B');
+  o+=`<path d="M86 46C78 62 90 76 100 86C112 98 128 108 128 94C128 78 110 64 98 50C94 44 90 42 86 46Z" fill="#F7A42B" ${FO}/><path d="M92 58C98 72 108 84 120 94C106 92 94 80 90 66Z" fill="#FFD25A"/>`;
+  o+=`<path d="M104 78C112 58 132 ${38+dr} 160 ${24+dr*2}C168 ${32+dr*2} 160 ${48+dr} 150 56C138 66 122 76 110 84Z" fill="#F7A42B" ${FO}/>`;
+  o+=`<path d="M112 76C120 64 134 ${52+dr} 150 ${44+dr}C144 56 132 66 116 80Z" fill="#FFD25A"/>`;
+  for(let i=0;i<6;i++){const t=i/5,x=128+t*32,y=58-t*32+dr*(1+t);o+=feather(x,y,-28+i*11+dr*.8,34+i*3,6.5,i%2?'#F47A2A':'#E2482B')}
+  o+=`<circle cx="84" cy="40" r="11" fill="#F7A42B" ${FO}/>`+feather(90,34,-30,16,4,'#E2482B')+feather(91,38,-5,18,4,'#F47A2A')+feather(90,42,20,14,3.5,'#E2482B');
+  o+=`<path d="M75 36l-9-6 4 10Z" fill="#F3D9A0" ${FO}/>`+(m===2?`<path d="M79 38q3-2 6 0" stroke="${OL}" stroke-width="2" fill="none"/>`:`<circle cx="81" cy="38" r="2.4" fill="${OL}"/>`);
+  if(m===0)o+=[[34,60],[170,90],[150,170],[44,132]].map(([x,y],i)=>spark(x,y,i%2?4:6)).join('')+flameW(64,120,1,-20)+flameW(160,120,.9,30,'#FFB13B')+`<circle cx="140" cy="132" r="2.4" fill="#F47A2A"/><circle cx="56" cy="74" r="2" fill="#F47A2A"/>`;
+  return o;
+}
+
+/* ── 3) 금붕어 → 고래 (굵은 외곽선 플랫) ── */
+const fEye=(x,y,m,r=4)=>m===0?`<circle cx="${x}" cy="${y}" r="${r}" fill="${OL}"/><circle cx="${x+r*.35}" cy="${y-r*.35}" r="${r*.35}" fill="#fff"/>`:m===1?`<path d="M${x-r} ${y}q${r} ${r*.6} ${r*2} 0" stroke="${OL}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`:`<path d="M${x-r} ${y+1}q${r} ${-r*.8} ${r*2} 0" stroke="${OL}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M${x} ${y+4}q2 5 0 7q-2-2 0-7Z" fill="#BFE8FF"/>`;
+function goldfish(k,m){
+  const O=so('#B04A16'),O2=O;
+  return `<g transform="translate(100 108) scale(${k}) translate(-100 -108)">
+  <path d="M126 108C142 88 164 80 170 94C164 102 156 106 150 108C156 110 164 114 170 122C164 136 142 128 126 108Z" fill="#FFB36B" ${O}/><path d="M134 104q16-8 28-10M134 112q16 8 28 10M136 108h24" stroke="#F28A3A" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M86 88C92 72 112 72 118 86Z" fill="#FF7A2A" ${O}/>
+  <path d="M60 108C60 92 76 84 96 86C114 88 126 98 128 108C126 118 114 128 96 130C76 132 60 124 60 108Z" fill="#FF8A2B" ${O}/>
+  <path d="M66 116C76 126 98 130 116 122C104 132 80 132 66 116Z" fill="#FFC27A"/><path d="M80 94C88 88 104 88 112 92C104 92 92 94 84 100Z" fill="#FFB36B"/>
+  <path d="M82 98q-6 10 0 20" stroke="#E0641A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M96 120C98 130 106 134 112 132C108 126 102 122 96 120Z" fill="#FFB36B" ${O2}/>
+  ${fEye(72,102,m)}<path d="M61 110q3 2 6 0" stroke="${OL}" stroke-width="2" fill="none" stroke-linecap="round"/></g>`;
+}
+function koi(m){
+  const O=so('#B05A3A'),O2=O;
+  return `<path d="M140 106C158 80 186 74 192 88C184 98 172 104 162 108C172 112 184 118 192 128C186 142 158 136 140 110Z" fill="#FFE2CC" ${O}/><path d="M150 102q18-12 34-14M150 114q18 12 34 14" stroke="#F6B48A" stroke-width="2" fill="none"/>
+  <path d="M84 84C96 64 122 66 128 84Z" fill="#FFD9C2" ${O}/>
+  <path d="M30 110C30 92 52 82 82 82C112 82 136 94 144 108C136 122 112 134 82 134C52 134 30 126 30 110Z" fill="#FFF8F0" ${O}/>
+  <path d="M52 86C66 82 84 82 96 86C92 98 74 104 60 102C52 98 50 92 52 86Z" fill="#FF5A2A"/><path d="M98 90C112 92 128 98 136 106C126 114 108 110 100 102Z" fill="#FF7A2A"/><path d="M70 120C82 118 96 122 104 130C90 134 76 132 70 120Z" fill="#FF5A2A"/>
+  ${[0,1,2,3,4,5].map(i=>`<path d="M${58+i*12} ${100+(i%2)*6}q5 5 10 0" stroke="#E9D9CC" stroke-width="1.6" fill="none"/>`).join('')}<circle cx="116" cy="118" r="4" fill="${OL}" opacity=".85"/><circle cx="88" cy="110" r="3" fill="${OL}" opacity=".85"/>
+  <path d="M30 110C30 92 52 82 82 82C112 82 136 94 144 108C136 122 112 134 82 134C52 134 30 126 30 110Z" fill="none" ${O}/>
+  <path d="M74 128C80 144 92 150 102 146C96 138 86 132 74 128Z" fill="#FFD9C2" ${O2}/>
+  <path d="M32 116q-10 6-14 16M34 120q-6 8-6 18" stroke="${OL}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M44 96q-6 12 0 26" stroke="#E6CFC0" stroke-width="2.4" fill="none"/>
+  ${fEye(42,104,m,4.4)}`;
+}
+function whale(big,m){
+  const O=so('#1F4E8C'),O2=so('#5C7A99');
+  const k=big?.94:.72,tx=big?106:100,ty=big?112:114;
+  let o=`<g transform="translate(${tx} ${ty}) scale(${k}) translate(-100 -112)">`;
+  o+=`<path d="M52 126C40 116 32 100 30 86C22 84 12 78 8 66C18 64 28 70 34 76C34 66 38 56 46 50C50 60 46 72 42 80C48 96 58 110 66 118Z" fill="#3E7FC1" ${O}/>`;
+  o+=`<path d="M48 128C50 100 76 78 116 76C156 74 186 94 186 118C186 142 164 154 132 154C96 154 64 146 48 128Z" fill="#3E7FC1" ${O}/>`;
+  o+=`<path d="M70 98C88 82 118 78 150 84C130 86 104 90 86 104Z" fill="#5C9AD6"/>`;
+  o+=`<path d="M78 136C98 150 132 154 158 150C174 146 184 136 186 122C170 132 150 136 128 136C110 136 92 136 78 136Z" fill="#F4F6F8" ${O2}/>`;
+  for(let i=0;i<6;i++)o+=`<path d="M${96+i*14} ${140+(i>3?-2:0)}q${8} ${4} ${16} ${2}" stroke="#C9D3DE" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  o+=`<path d="M186 120C176 124 164 126 152 124" stroke="${OL}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  o+=big?`<path d="M118 138C116 156 106 172 92 178C90 166 96 148 106 138Z" fill="#2F68A8" ${O}/>`:`<path d="M118 138C116 150 110 160 100 164C98 154 102 144 108 138Z" fill="#2F68A8" ${O}/>`;
+  if(big)o+=`<circle cx="134" cy="92" r="2.4" fill="#2F68A8"/><circle cx="146" cy="88" r="2" fill="#2F68A8"/><circle cx="160" cy="92" r="2.4" fill="#2F68A8"/>`;
+  o+=fEye(160,106,m,big?4.2:4.6);
+  if(big&&m===0)o+=`<path d="M138 74C134 58 128 48 118 42M138 74C140 56 146 46 156 40M138 74C138 60 138 50 138 40" stroke="#E9F8FF" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="114" cy="38" r="3.4" fill="#E9F8FF"/><circle cx="160" cy="36" r="3" fill="#E9F8FF"/><circle cx="138" cy="34" r="3" fill="#E9F8FF"/>`;
+  return o+'</g>';
+}
+function fish(st,m){return st===0?goldfish(.72,m):st===1?koi(m):whale(st===3,m)}
+
+/* ── 4) 아기 → 근육맨 : 색 외곽선 + 명암 일러스트 ── */
+function limb(x1,y1,x2,y2,w1,w2,f,s){
+  const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,P=(x,y)=>`${x.toFixed(1)} ${y.toFixed(1)}`;
+  return `<path d="M${P(x1+nx*w1/2,y1+ny*w1/2)}L${P(x2+nx*w2/2,y2+ny*w2/2)}A${w2/2} ${w2/2} 0 0 0 ${P(x2-nx*w2/2,y2-ny*w2/2)}L${P(x1-nx*w1/2,y1-ny*w1/2)}A${w1/2} ${w1/2} 0 0 0 ${P(x1+nx*w1/2,y1+ny*w1/2)}Z" fill="${f}" ${so(s)}/>`;
+}
+const hand=(x,y,r,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})"><ellipse cx="0" cy="0" rx="${r}" ry="${r*1.08}" fill="${HS.sk}" ${so(HS.sko)}/><ellipse cx="${-r*.85}" cy="${-r*.2}" rx="${r*.38}" ry="${r*.55}" fill="${HS.sk}" ${so(HS.sko)} transform="rotate(-25 ${-r*.85} ${-r*.2})"/><path d="M${-r*.2} ${r*.2}q${r*.35} ${r*.3} ${r*.75} 0" stroke="${HS.sks}" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`;
+const fist=(x,y,r)=>`<g transform="translate(${x} ${y})"><rect x="${-r}" y="${-r*.9}" width="${r*2}" height="${r*1.8}" rx="${r*.8}" fill="${HS.sk}" ${so(HS.sko)}/><path d="M${-r*.4} ${-r*.85}v${r*.6}M${r*.1} ${-r*.85}v${r*.6}M${r*.55} ${-r*.75}v${r*.5}" stroke="${HS.sko}" stroke-width="1.6" stroke-linecap="round"/><path d="M${-r} ${r*.15}q${r} ${r*.5} ${r*1.4} ${-r*.1}" stroke="${HS.sko}" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`;
+function hhead(x,y,rx,ry){
+  return `<ellipse cx="${x-rx+1}" cy="${y+3}" rx="5.5" ry="7" fill="${HS.sk}" ${so(HS.sko)}/><ellipse cx="${x+rx-1}" cy="${y+3}" rx="5.5" ry="7" fill="${HS.sk}" ${so(HS.sko)}/>
+  <path d="M${x-rx} ${y-2}C${x-rx} ${y-ry*1.15} ${x+rx} ${y-ry*1.15} ${x+rx} ${y-2}C${x+rx} ${y+ry*.62} ${x+rx*.5} ${y+ry*1.02} ${x} ${y+ry*1.02}C${x-rx*.5} ${y+ry*1.02} ${x-rx} ${y+ry*.62} ${x-rx} ${y-2}Z" fill="${HS.sk}" ${so(HS.sko)}/>
+  <path d="M${x+rx*.55} ${y+ry*.72}C${x+rx*.92} ${y+ry*.3} ${x+rx*.98} ${y-ry*.1} ${x+rx*.92} ${y-ry*.4}C${x+rx*1.02} ${y} ${x+rx*.9} ${y+ry*.55} ${x+rx*.55} ${y+ry*.72}Z" fill="${HS.sks}" opacity=".7"/>`;
+}
+function hface2(x,y,m,s=1){
+  const E=(cx)=>`<ellipse cx="${cx}" cy="${y}" rx="${4.2*s}" ry="${5.2*s}" fill="#fff" ${so('#8A5A40')}/><circle cx="${cx+.6*s}" cy="${y+.8*s}" r="${3.3*s}" fill="#6B4430"/><circle cx="${cx+.6*s}" cy="${y+.8*s}" r="${1.7*s}" fill="#2A1A12"/><circle cx="${cx+1.8*s}" cy="${y-.8*s}" r="${1.1*s}" fill="#fff"/><path d="M${cx-4.8*s} ${y-3.2*s}Q${cx} ${y-7*s} ${cx+4.8*s} ${y-3.4*s}" stroke="#2A1A12" stroke-width="${2.2*s}" fill="none" stroke-linecap="round"/>`;
+  const ex=[x-9*s,x+9*s];let o='';
+  const blush=`<ellipse cx="${x-14*s}" cy="${y+8*s}" rx="${4.4*s}" ry="${2.6*s}" fill="#FF9C8C" opacity=".45"/><ellipse cx="${x+14*s}" cy="${y+8*s}" rx="${4.4*s}" ry="${2.6*s}" fill="#FF9C8C" opacity=".45"/>`;
+  const nose=`<path d="M${x-1*s} ${y+5*s}q${2*s} ${2*s} ${3*s} 0" stroke="${HS.sko}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  if(m===0){
+    o+=ex.map(E).join('')+`<path d="M${x-14*s} ${y-10*s}q${5*s} ${-4*s} ${9*s} ${-1*s}M${x+5*s} ${y-11*s}q${4*s} ${-3*s} ${9*s} ${1*s}" stroke="${HS.hro}" stroke-width="${2.4*s}" fill="none" stroke-linecap="round"/>`;
+    o+=blush+nose+`<path d="M${x-7*s} ${y+10*s}Q${x} ${y+19*s} ${x+7*s} ${y+10*s}Q${x} ${y+12.5*s} ${x-7*s} ${y+10*s}Z" fill="#8E3B3B" ${so('#6E2A2A')}/><path d="M${x-3.5*s} ${y+14.5*s}q${3.5*s} ${-2.5*s} ${7*s} 0q${-3.5*s} ${2.8*s} ${-7*s} 0Z" fill="#FF8A8A"/>`;
+  }else if(m===1){
+    o+=ex.map(cx=>`<path d="M${cx-4.6*s} ${y}q${4.6*s} ${2.6*s} ${9.2*s} 0" stroke="#2A1A12" stroke-width="${2.2*s}" fill="none" stroke-linecap="round"/>`).join('');
+    o+=`<path d="M${x-14*s} ${y-8*s}h${9*s}M${x+5*s} ${y-8*s}h${9*s}" stroke="${HS.hro}" stroke-width="${2.4*s}" stroke-linecap="round"/>`+nose+`<path d="M${x-4*s} ${y+13*s}h${8*s}" stroke="#8E3B3B" stroke-width="${2.2*s}" stroke-linecap="round"/><path d="M${x+19*s} ${y-12*s}q${3*s} ${6*s} 0 ${9*s}q${-3*s} ${-3*s} 0 ${-9*s}Z" fill="#B9E6FF" ${so('#5A9BC9')}/>`;
+  }else{
+    o+=ex.map(E).join('').replace(/Q[^"]*" stroke="#2A1A12"/g,m=>m);
+    o+=`<path d="M${x-14*s} ${y-7*s}l${9*s} ${-4*s}M${x+14*s} ${y-7*s}l${-9*s} ${-4*s}" stroke="${HS.hro}" stroke-width="${2.4*s}" stroke-linecap="round"/>`+nose+`<path d="M${x-6*s} ${y+15*s}q${6*s} ${-6*s} ${12*s} 0" stroke="#8E3B3B" stroke-width="${2.2*s}" fill="none" stroke-linecap="round"/><path d="M${x-9*s} ${y+6*s}q${2.4*s} ${6*s} 0 ${9*s}q${-2.4*s} ${-3*s} 0 ${-9*s}Z" fill="#B9E6FF" ${so('#5A9BC9')}/>`;
+  }
+  return o;
+}
+const hairKid=(x,y,r)=>`<path d="M${x-r-2} ${y+4}C${x-r-6} ${y-r*.9} ${x-r*.3} ${y-r*1.45} ${x+r*.25} ${y-r*1.3}C${x+r*1.05} ${y-r*1.2} ${x+r+5} ${y-r*.4} ${x+r+2} ${y+6}C${x+r*.75} ${y-r*.25} ${x+r*.35} ${y-r*.35} ${x+r*.15} ${y-r*.5}C${x} ${y-r*.15} ${x-r*.35} ${y-r*.25} ${x-r*.5} ${y-r*.45}C${x-r*.7} ${y-r*.1} ${x-r*.9} ${y-r*.05} ${x-r-2} ${y+4}Z" fill="${HS.hr}" ${so(HS.hro)}/><path d="M${x-r*.5} ${y-r*.95}C${x-r*.1} ${y-r*1.15} ${x+r*.35} ${y-r*1.1} ${x+r*.7} ${y-r*.8}M${x-r*.25} ${y-r*.7}C${x+r*.05} ${y-r*.85} ${x+r*.3} ${y-r*.8} ${x+r*.5} ${y-r*.6}" stroke="${HS.hrl}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+const hairQuiff=(x,y,r,h)=>`<path d="M${x-r-2} ${y+2}C${x-r-5} ${y-r*.8} ${x-r*.6} ${y-r*1.2} ${x-r*.1} ${y-r*1.25}C${x-r*.3} ${y-r*1.25-h*.4} ${x+r*.3} ${y-r*1.3-h} ${x+r*.95} ${y-r*1.15-h*.7}C${x+r*.8} ${y-r*1.05-h*.3} ${x+r*1.15} ${y-r*.8} ${x+r+2} ${y+2}C${x+r*.7} ${y-r*.35} ${x+r*.2} ${y-r*.45} ${x-r*.1} ${y-r*.6}C${x-r*.35} ${y-r*.3} ${x-r*.75} ${y-r*.25} ${x-r-2} ${y+2}Z" fill="${HS.hr}" ${so(HS.hro)}/><path d="M${x-r*.4} ${y-r*1.1}C${x} ${y-r*1.2-h*.6} ${x+r*.4} ${y-r*1.25-h*.8} ${x+r*.8} ${y-r*1.12-h*.65}M${x-r*.1} ${y-r*.85}C${x+r*.2} ${y-r*1-h*.3} ${x+r*.5} ${y-r*.95-h*.3} ${x+r*.75} ${y-r*.8}" stroke="${HS.hrl}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+const sneaker=(x,y,d,c)=>`<g transform="translate(${x} ${y}) scale(${d} 1)"><path d="M-10 0C-11-7-4-11 3-9C8-8 13-5 14-1C14 1 12 2 10 2H-8C-10 2-10 1-10 0Z" fill="${c}" ${so('#3A2A2A')}/><path d="M-10 0H14" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M-2-8l3 4M2-8.5l3 4" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></g>`;
+function human(st,m){
+  let o=`<ellipse cx="100" cy="178" rx="${st===3?44:34}" ry="5" fill="#000" opacity=".12"/>`;
+  if(st===0){
+    o+=limb(90,160,76,168,15,13,HS.sk,HS.sko)+limb(110,160,124,168,15,13,HS.sk,HS.sko)+`<ellipse cx="70" cy="169" rx="9" ry="7" fill="${HS.sk}" ${so(HS.sko)}/><ellipse cx="130" cy="169" rx="9" ry="7" fill="${HS.sk}" ${so(HS.sko)}/>`;
+    o+=`<path d="M76 164C70 146 80 128 100 128C120 128 130 146 124 164C114 170 86 170 76 164Z" fill="#FFE27A" ${so('#C99A2E')}/><path d="M112 132C122 140 126 152 122 164C116 166 112 166 110 166C116 154 116 142 112 132Z" fill="#F2C94C"/><circle cx="100" cy="146" r="3" fill="#fff" ${so('#C99A2E')}/><path d="M88 132q12 8 24 0" stroke="#C99A2E" stroke-width="2" fill="none"/>`;
+    o+=limb(82,136,74,154,12,10,'#FFE27A','#C99A2E')+hand(74,158,6)+limb(118,136,126,154,12,10,'#FFE27A','#C99A2E')+hand(126,158,6);
+    o+=hhead(100,100,28,27)+`<path d="M96 74C92 66 100 60 106 64C110 67 106 72 102 70" stroke="${HS.hr}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M84 80q6-6 14-6" stroke="${HS.hrl}" stroke-width="2" fill="none" opacity=".6"/>`+hface2(100,104,m,1);
+    return o;
+  }
+  if(st===1){
+    o+=sneaker(90,173,-1,'#FF6B5B')+sneaker(110,173,1,'#FF6B5B')+limb(92,140,90,166,12,11,HS.sk,HS.sko)+limb(108,140,110,166,12,11,HS.sk,HS.sko);
+    o+=`<path d="M77 132H123L126 152Q114 156 102 152L100 146L98 152Q86 156 74 152Z" fill="#4F79B8" ${so('#2F4F86')}/><path d="M114 134L123 134L126 152Q120 154 114 153Z" fill="#3D63A0"/><path d="M84 140v6M116 140v6" stroke="#8FB0E0" stroke-width="1.6"/>`;
+    const armR=m===0?limb(120,100,136,84,11,10,'#FFD45A','#C99A2E')+limb(134,86,142,70,10,9,HS.sk,HS.sko)+hand(143,64,6.5,10):limb(120,100,126,120,11,10,'#FFD45A','#C99A2E')+limb(126,118,128,130,10,9,HS.sk,HS.sko)+hand(128,134,6.5);
+    o+=limb(80,100,74,118,11,10,'#FFD45A','#C99A2E')+limb(74,116,72,130,10,9,HS.sk,HS.sko)+hand(72,134,6.5)+armR;
+    o+=`<path d="M79 95Q100 89 121 95L124 112V136H76V112Z" fill="#FFD45A" ${so('#C99A2E')}/>${[106,116,126].map(y=>`<path d="M77 ${y}H123" stroke="#FF8A65" stroke-width="4"/>`).join('')}<path d="M112 96L121 96L124 112V136H113Z" fill="#000" opacity=".08"/><path d="M76 112V136H124V112" fill="none" ${so('#C99A2E')}/><path d="M92 92q8 6 16 0" stroke="#C99A2E" stroke-width="2" fill="none"/>`;
+    o+=`<rect x="94" y="84" width="12" height="10" fill="${HS.sk}" ${so(HS.sko)}/>`+hhead(100,66,23,23)+hairKid(100,62,23)+hface2(100,70,m,.92);
+    return o;
+  }
+  if(st===2){
+    o+=sneaker(89,173,-1,'#2B2D36')+sneaker(111,173,1,'#2B2D36')+limb(91,146,90,168,12,11,'#fff','#9AA3B5')+limb(109,146,110,168,12,11,'#fff','#9AA3B5')+limb(91,140,91,150,12,12,HS.sk,HS.sko)+limb(109,140,109,150,12,12,HS.sk,HS.sko);
+    o+=`<path d="M77 128H123L126 146Q114 150 102 146L100 140L98 146Q86 150 74 146Z" fill="#2E3A5C" ${so('#1C243C')}/><path d="M76 138l2 8M124 138l-2 8" stroke="#fff" stroke-width="2"/>`;
+    o+=limb(80,98,72,118,12,11,HS.sk,HS.sko)+limb(72,116,78,130,11,10,HS.sk,HS.sko)+hand(80,132,6.5);
+    o+=`<circle cx="134" cy="126" r="13" fill="#fff" ${so('#3A3A44')}/><path d="M134 120l5 4-2 6h-6l-2-6Z" fill="#3A3A44"/><path d="M134 113v7M123 122l6 2M145 122l-6 2M128 137l3-7M140 137l-3-7" stroke="#3A3A44" stroke-width="1.4"/>`;
+    o+=limb(120,98,130,114,12,11,HS.sk,HS.sko)+hand(132,118,6.5,-30);
+    o+=`<path d="M79 93Q100 87 121 93L126 108L119 110V130H81V110L74 108Z" fill="#E2483B" ${so('#9E2A22')}/><path d="M112 94L121 94L126 108L119 110V130H112Z" fill="#000" opacity=".1"/><path d="M92 90l8 10 8-10" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/><text x="100" y="124" text-anchor="middle" font-family="Jua,sans-serif" font-size="17" fill="#fff">7</text>`;
+    o+=`<rect x="94" y="80" width="12" height="10" fill="${HS.sk}" ${so(HS.sko)}/>`+hhead(100,62,22,22)+hairQuiff(100,58,22,6)+`<path d="M78 52Q100 44 122 52l0 6Q100 50 78 58Z" fill="#fff" ${so('#9AA3B5')}/>`+hface2(100,66,m,.9);
+    return o;
+  }
+  o+=sneaker(86,174,-1,'#2B2D36')+sneaker(114,174,1,'#2B2D36')+limb(88,146,87,166,16,14,HS.sk,HS.sko)+limb(112,146,113,166,16,14,HS.sk,HS.sko);
+  o+=`<path d="M70 128H130L134 152Q118 156 104 152L100 146L96 152Q82 156 66 152Z" fill="#2A2D36" ${so('#111318')}/><path d="M118 130L130 130L134 152Q126 154 119 153Z" fill="#000" opacity=".2"/><rect x="70" y="126" width="60" height="7" rx="3" fill="#F5A300" ${so('#A86F00')}/>`;
+  const up=m===0;
+  const armL=up?limb(70,86,46,98,22,20,HS.sk,HS.sko)+`<path d="M64 88C60 76 46 72 40 82C36 90 40 98 46 98Z" fill="${HS.sk}" ${so(HS.sko)}/><path d="M48 84q6-6 13-2" stroke="${HS.sks}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`+limb(44,98,40,68,18,15,HS.sk,HS.sko)+fist(40,60,10)
+    :limb(68,86,58,116,22,19,HS.sk,HS.sko)+limb(58,114,60,138,18,15,HS.sk,HS.sko)+fist(60,144,9);
+  o+=`<g>${armL}</g><g transform="translate(200 0) scale(-1 1)">${armL}</g>`;
+  o+=`<path d="M64 86Q100 76 136 86L130 130H70Z" fill="${HS.sk}" ${so(HS.sko)}/><path d="M76 94C78 86 82 81 87 80H92C94 90 106 90 108 80H113C118 81 122 86 124 94L127 128H73Z" fill="#3D4250" ${so('#22252E')}/><path d="M113 80C118 81 122 86 124 94L127 128H114C116 110 116 92 113 80Z" fill="#000" opacity=".18"/><path d="M86 100q14 7 28 0M88 112q12 5 24 0" stroke="#596072" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  o+=`<path d="M66 88Q70 98 78 100" stroke="${HS.sks}" stroke-width="2" fill="none"/><path d="M134 88Q130 98 122 100" stroke="${HS.sks}" stroke-width="2" fill="none"/>`;
+  o+=`<rect x="92" y="70" width="16" height="12" fill="${HS.sk}" ${so(HS.sko)}/>`+hhead(100,50,23,23)+hairQuiff(100,46,23,10)+hface2(100,54,m,.92);
+  if(m===0)o+=spark(166,40,6,'#FFD45A')+spark(30,124,5,'#FFD45A')+spark(170,120,4,'#FFD45A');
+  return o;
+}
+
+let ART={}; /* 선생님이 올린 단계별 그림 (dataURL) */
+const CHARS=[
+  {id:'plant',kind:'새싹',ps:1,name:'새싹',goal:'사과나무',stages:['씨앗','새싹','어린 나무','사과나무'],draw:plant,scene:'hill'},
+  {id:'bird',kind:'알',ps:0,name:'병아리',goal:'봉황',stages:['알','병아리','불꽃 새','봉황'],draw:bird,scene:'hill'},
+  {id:'fish',kind:'물고기',ps:0,name:'금붕어',goal:'고래',stages:['금붕어','비단잉어','아기 고래','고래'],draw:fish,scene:'sea'},
+  {id:'human',kind:'사람',ps:1,name:'어린이',goal:'근육맨',stages:['아기','어린이','운동왕','근육맨'],draw:human,scene:'hill'}];
+
+function cloud(x,y,s,c='#fff',o=1){return `<path transform="translate(${x} ${y}) scale(${s})" d="M0 0C-2-8 6-12 12-8C14-16 28-16 30-6C38-8 42 0 38 4H2C-2 4-2 2 0 0Z" fill="${c}" opacity="${o}"/>`}
+function scene(type,m,id){
+  if(type==='sea'){
+    let o=`<rect width="200" height="200" fill="url(#gSea)"/><path d="M30-10L8 210M80-10L66 210M140-10L156 210" stroke="#fff" stroke-width="18" opacity=".07"/>`;
+    o+=`<path d="M0 178Q40 168 90 174T200 172V200H0Z" fill="#F1D08A"/><path d="M0 186Q60 180 120 186T200 184V200H0Z" fill="#E2B866"/>`;
+    o+=leaf(18,184,-80,30,'#2DA53C',0)+leaf(24,186,-100,24,'#178A3E',0)+leaf(184,186,-95,34,'#2DA53C',0)+leaf(176,188,-70,22,'#178A3E',0)+`<ellipse cx="150" cy="182" rx="12" ry="6" fill="#B79260"/><ellipse cx="40" cy="186" rx="8" ry="4" fill="#B79260"/>`;
+    if(m<2)o+=`<circle cx="168" cy="44" r="5" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><circle cx="176" cy="28" r="3" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><circle cx="24" cy="60" r="4" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>`;
+    if(m)o+=`<rect width="200" height="200" fill="#5E5236" opacity="${m===2?.38:.18}"/>`;
+    return o;
+  }
+  let o=`<rect width="200" height="200" fill="url(#${m===2?'gSkyG':'gSky'})"/>`;
+  if(m===0)o+=`<circle cx="168" cy="34" r="22" fill="#FFF1A8" opacity=".6"/><circle cx="168" cy="34" r="14" fill="#FFE066"/>`+cloud(18,44,1.1,'#fff',.95)+cloud(110,26,.8,'#fff',.85);
+  else if(m===1)o+=cloud(30,40,1.3,'#fff',.9)+cloud(120,30,1.2,'#EDF2F6',.95);
+  o+=`<path d="M-10 170Q50 148 110 160T210 150V210H-10Z" fill="${m===2?'#A6B08A':'#A8DD7C'}"/>`;
+  if(m===2)o+=cloud(56,36,2.4,'#7D8EA3')+[70,88,106,124].map((x,i)=>`<path d="M${x} 54l-5 ${12+i%2*8}" stroke="#5A8FC4" stroke-width="3" stroke-linecap="round"/>`).join('');
+  return o;
+}
+function charSVG(id,st,m,full){
+  const c=CHARS.find(x=>x.id===id);
+  const bg=full?scene(c.scene,m,id):'';
+  const art=ART[id]&&ART[id][st];
+  const body=art?`<image href="${art}" x="12" y="${c.scene==='sea'?18:6}" width="176" height="${c.scene==='sea'?150:170}" preserveAspectRatio="xMidYMax meet"/>`:c.draw(st,m);
+  const tilt=m===1?'rotate(-4 100 176)':m===2?'rotate(-8 100 176) translate(0 4)':'';
+  const wilt=m===2?'filter:saturate(.4) brightness(.96)':m===1?'filter:saturate(.75)':'';
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="${c.stages[st]}">${bg}<g ${full&&m===0?'class="bob"':''}><g transform="${tilt}" style="${wilt}">${body}</g></g></svg>`;
+}
+
+document.body.insertAdjacentHTML('afterbegin',DEFS);
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAYS=['월','화','수','목','금','토','일'],LT=['A','B','C','D'];
+let KEY=sessionStorage.getItem('sq_admin')||'',D=null,W=null,dirty=false;
+const msg=(id,t,ok)=>{const m=$(id);m.textContent=t;m.className='msg '+(ok?'ok':'bad')};
+async function api(action,body){
+  const r=await fetch('/api/admin/'+action,{method:'POST',headers:{'content-type':'application/json','x-admin-key':KEY},body:JSON.stringify(body||{})});
+  const d=await r.json().catch(()=>({}));
+  if(r.status===403){logout();throw new Error('다시 로그인해 주세요.')}
+  if(!r.ok)throw new Error(d.error||'오류가 났어요.');
+  return d;
+}
+/* 로그인 */
+async function login(pw){
+  const r=await fetch('/api/admin/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:pw})});
+  if(!r.ok)throw new Error('비밀번호가 맞지 않아요.');
+  KEY=pw;sessionStorage.setItem('sq_admin',pw);$('login').hidden=true;$('main').hidden=false;await load(true);
+}
+function logout(){sessionStorage.removeItem('sq_admin');KEY='';$('main').hidden=true;$('login').hidden=false}
+$('loginBtn').onclick=()=>login($('pw').value.trim()).catch(e=>msg('loginMsg',e.message));
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('loginBtn').click()};
+$('logoutBtn').onclick=logout;
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab)});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+async function load(first){
+  D=await api('grow/data');
+  ART={};for(const id in D.art)ART[id]=D.art[id].map((v,i)=>v?`/art/${id}/${i}?v=${v}`:null);
+  $('aiBtn').hidden=!D.hasApiKey;
+  if(first||!dirty)fromCurrent();
+  renderClasses();renderKids();artGrid();share();
+}
+
+/* ── ① 이번 주 ── */
+function fromCurrent(){
+  const p=D.pack,q=D.quiz;
+  W={title:p.title,passage:p.passage||'',analysis:q.analysis,questions:JSON.parse(JSON.stringify(q.questions||[])),missions:JSON.parse(JSON.stringify(p.missions)),verses:JSON.parse(JSON.stringify(p.verses)),cross:JSON.parse(JSON.stringify(p.cross))};
+  dirty=false;$('edState').textContent='지금 적용된 내용';editor();
+}
+function setDraft(w,label){
+  W={title:w.title||W.title,passage:w.passage||'',analysis:w.analysis,questions:w.questions.length?w.questions:W.questions,missions:w.missions.length===7?w.missions:W.missions,verses:w.verses.length?w.verses:W.verses,cross:w.cross.length>=6?w.cross:W.cross};
+  dirty=true;$('edState').textContent=label;editor();
+  const miss=[!w.questions.length&&'퀴즈',w.missions.length!==7&&'미션',!w.verses.length&&'구절',w.cross.length<6&&'가로세로'].filter(Boolean);
+  return miss;
+}
+const bindIn=(root,fn)=>root.querySelectorAll('[data-f]').forEach(el=>el.addEventListener('input',()=>{fn(el);dirty=true;$('edState').textContent='고치는 중 (아직 적용 안 됨)'}));
+function editor(){
+  $('eTitle').value=W.title||'';$('ePassage').value=W.passage||'';
+  $('qN').textContent=W.questions.length;$('cN').textContent=W.cross.length;
+  $('eQ').innerHTML=W.questions.map((q,i)=>`<div class="it"><div class="h"><b>Q${i+1}</b><input data-f="q" data-i="${i}" value="${esc(q.q)}" aria-label="문제 ${i+1}"><button class="x" data-xq="${i}" aria-label="문제 ${i+1} 지우기">✕</button></div>
+    <div class="ch">${q.choices.map((c,j)=>`<label class="${j===q.answer?'ans':''}"><input type="radio" name="a${i}" ${j===q.answer?'checked':''} data-ans="${i}" value="${j}" aria-label="${LT[j]} 정답으로"><b>${LT[j]}</b><input type="text" data-f="c" data-i="${i}" data-j="${j}" value="${esc(c)}" aria-label="문제 ${i+1} 보기 ${LT[j]}"></label>`).join('')}</div></div>`).join('');
+  bindIn($('eQ'),el=>{const q=W.questions[+el.dataset.i];if(el.dataset.f==='q')q.q=el.value;else q.choices[+el.dataset.j]=el.value});
+  $('eQ').querySelectorAll('[data-ans]').forEach(r=>r.onchange=()=>{W.questions[+r.dataset.ans].answer=+r.value;dirty=true;editor()});
+  $('eQ').querySelectorAll('[data-xq]').forEach(b=>b.onclick=()=>{W.questions.splice(+b.dataset.xq,1);dirty=true;editor()});
+  $('eM').innerHTML=W.missions.map((m,i)=>`<div class="mrow"><span>${DAYS[i]}</span><input data-f="t" data-i="${i}" value="${esc(m.t)}" aria-label="${DAYS[i]}요일 미션"><input data-f="v" data-i="${i}" value="${esc(m.v)}" placeholder="한마디" aria-label="${DAYS[i]}요일 한마디"></div>`).join('');
+  bindIn($('eM'),el=>W.missions[+el.dataset.i][el.dataset.f]=el.value);
+  $('eV').innerHTML=W.verses.map((v,i)=>`<div class="it"><div class="h"><input data-f="ref" data-i="${i}" value="${esc(v.ref)}" placeholder="장절 (예: 야고보서 1:3 개역개정)" aria-label="구절 ${i+1} 장절"><button class="x" data-xv="${i}" aria-label="구절 ${i+1} 지우기">✕</button></div><textarea data-f="text" data-i="${i}" rows="2" aria-label="구절 ${i+1} 내용">${esc(v.text)}</textarea></div>`).join('');
+  bindIn($('eV'),el=>W.verses[+el.dataset.i][el.dataset.f]=el.value);
+  $('eV').querySelectorAll('[data-xv]').forEach(b=>b.onclick=()=>{W.verses.splice(+b.dataset.xv,1);dirty=true;editor()});
+  $('eC').innerHTML=W.cross.map((c,i)=>`<div class="crow"><input data-f="word" data-i="${i}" value="${esc(c.word)}" aria-label="낱말 ${i+1}"><input data-f="clue" data-i="${i}" value="${esc(c.clue)}" aria-label="낱말 ${i+1} 설명"><button class="x" data-xc="${i}" aria-label="낱말 ${i+1} 지우기">✕</button></div>`).join('');
+  bindIn($('eC'),el=>W.cross[+el.dataset.i][el.dataset.f]=el.value);
+  $('eC').querySelectorAll('[data-xc]').forEach(b=>b.onclick=()=>{W.cross.splice(+b.dataset.xc,1);dirty=true;editor()});
+}
+$('eTitle').oninput=e=>{W.title=e.target.value;dirty=true};$('ePassage').oninput=e=>{W.passage=e.target.value;dirty=true};
+$('qAdd').onclick=()=>{W.questions.push({q:'',choices:['','','',''],answer:0,explain:''});dirty=true;editor()};
+$('vAdd').onclick=()=>{if(W.verses.length>=5)return;W.verses.push({ref:'',text:''});dirty=true;editor()};
+$('cAdd').onclick=()=>{W.cross.push({word:'',clue:''});dirty=true;editor()};
+$('applyBtn').onclick=async()=>{
+  const b=$('applyBtn');b.disabled=true;msg('applyMsg','적용하는 중…',true);
+  try{await api('grow/apply',W);dirty=false;await load(true);msg('applyMsg',`‘${W.title}’ 적용 완료! 아이들 화면과 주일 퀴즈에 바로 반영됐어요.`,true)}
+  catch(e){msg('applyMsg',e.message)}finally{b.disabled=false}
+};
+/* 파일 읽기 */
+let JSZipP=null,fileData=null;
+const loadJSZip=()=>JSZipP||(JSZipP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=()=>ok(window.JSZip);s.onerror=()=>no(new Error('파일 읽기 도구를 불러오지 못했어요. 원고를 붙여 넣어 주세요.'));document.head.append(s)}));
+const decodeXml=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(n)).replace(/&amp;/g,'&');
+const xmlToText=(xml,t,p)=>decodeXml(xml.replace(new RegExp(`</${p}>`,'g'),'\n').replace(/<w:tab\/>|<hp:tab[^>]*\/>/g,' ').replace(new RegExp(`<(?!/?${t}[ >])[^>]+>`,'g'),'').replace(new RegExp(`</?${t}[^>]*>`,'g'),'')).replace(/\n{3,}/g,'\n\n').trim();
+async function readFile(f){
+  const n=f.name.toLowerCase();
+  if(n.endsWith('.hwp'))throw new Error('한글(.hwp)은 읽을 수 없어요. 한글에서 PDF나 HWPX로 저장해서 올려 주세요.');
+  if(f.size>15*1024*1024)throw new Error('파일이 너무 커요. (최대 15MB)');
+  if(n.endsWith('.pdf')){const buf=new Uint8Array(await f.arrayBuffer());let bin='';for(let i=0;i<buf.length;i+=0x8000)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+0x8000));return{pdf:btoa(bin)}}
+  if(n.endsWith('.docx')||n.endsWith('.hwpx')){const JSZip=await loadJSZip(),zip=await JSZip.loadAsync(f);
+    if(n.endsWith('.docx')){const x=await zip.file('word/document.xml')?.async('string');if(!x)throw new Error('Word 파일 내용을 찾지 못했어요.');return{text:xmlToText(x,'w:t','w:p')}}
+    const secs=Object.keys(zip.files).filter(k=>/^Contents\/section\d+\.xml$/i.test(k)).sort();if(!secs.length)throw new Error('한글 파일 내용을 찾지 못했어요.');
+    let t='';for(const s of secs)t+=xmlToText(await zip.file(s).async('string'),'hp:t','hp:p')+'\n';return{text:t.trim()}}
+  let text=await f.text();if(text.includes('�')){try{text=new TextDecoder('euc-kr').decode(await f.arrayBuffer())}catch(e){}}return{text};
+}
+async function onFile(f){if(!f)return;try{msg('aiMsg',`‘${f.name}’ 읽는 중…`,true);fileData=await readFile(f);if(fileData.text)$('sermon').value=fileData.text;
+  msg('aiMsg',fileData.pdf?`‘${f.name}’(PDF)을 올렸어요. ${D.hasApiKey?'AI로 만들기를 누르세요.':'PDF는 AI 자동 분석에서만 읽을 수 있어요. 원고를 복사해 붙여 넣어 주세요.'}`:`‘${f.name}’을 불러왔어요.`,true)}catch(e){fileData=null;msg('aiMsg',e.message)}}
+const drop=$('drop');drop.onclick=()=>$('file').click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}};
+$('file').onchange=e=>{onFile(e.target.files[0]);e.target.value=''};
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>onFile(e.dataTransfer.files[0]));
+$('sermon').oninput=()=>{fileData=null};
+$('aiBtn').onclick=async()=>{
+  const text=$('sermon').value.trim(),b=$('aiBtn');
+  if(!(fileData&&fileData.pdf)&&text.length<50)return msg('aiMsg','설교 파일을 올리거나 원고를 붙여 넣어 주세요.');
+  b.disabled=true;msg('aiMsg','Claude가 설교를 읽고 퀴즈·미션·게임을 만드는 중… (30초~1분)',true);
+  try{const d=await api('grow/analyze',fileData&&fileData.pdf?{pdf:fileData.pdf}:{text});const miss=setDraft(d.week,'새로 만든 내용 (아직 적용 안 됨)');
+    msg('aiMsg',`다 만들었어요! 오른쪽에서 확인하고 ‘이번 주로 적용하기’를 눌러 주세요.${miss.length?` (${miss.join('·')}는 만들지 못해 지금 내용을 그대로 뒀어요)`:''}`,true);$('editor').scrollIntoView({behavior:'smooth'})}
+  catch(e){msg('aiMsg',e.message==='no_key'?'AI 자동 분석이 꺼져 있어요. 요청문 복사를 써 주세요.':'만들기 실패: '+e.message)}finally{b.disabled=false}
+};
+$('copyBtn').onclick=async()=>{
+  const text=$('sermon').value.trim();if(text.length<50)return msg('aiMsg','먼저 설교 원고를 붙여 넣어 주세요. (PDF는 내용을 복사해 붙여 넣어 주세요)');
+  try{const d=await api('grow/prompt',{text});await navigator.clipboard.writeText(d.prompt);msg('aiMsg','복사했어요! Claude 채팅에 붙여 넣고, 받은 답을 아래 ‘코드 붙여넣기’에 넣으세요.',true);$('codeBox').open=true}
+  catch(e){msg('aiMsg','복사가 막혔어요. 설교를 Claude 채팅에 올리고 “말씀 친구 이번 주 코드 만들어 줘”라고 해 주세요.')}
+};
+$('parseBtn').onclick=async()=>{
+  try{const d=await api('grow/parse',{code:$('code').value});const miss=setDraft(d.week,'붙여 넣은 내용 (아직 적용 안 됨)');
+    msg('codeMsg',`코드를 읽었어요! 오른쪽에서 확인하고 적용해 주세요.${miss.length?` (${miss.join('·')}는 코드에 없어 지금 내용을 그대로 뒀어요)`:''}`,true)}
+  catch(e){msg('codeMsg','읽기 실패: '+e.message)}
+};
+
+/* ── ② 반 · 아이들 ── */
+let CL=[];
+function renderClasses(){CL=D.classes.map(c=>({...c}));drawClasses()}
+function drawClasses(){
+  $('clsList').innerHTML=CL.map((c,i)=>`<div class="cls"><input data-i="${i}" value="${esc(c.name)}" maxlength="12" aria-label="반 이름 ${i+1}"><button class="x" data-x="${i}" aria-label="${esc(c.name)} 지우기">✕</button></div>`).join('');
+  $('clsList').querySelectorAll('input').forEach(el=>el.oninput=()=>CL[+el.dataset.i].name=el.value);
+  $('clsList').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{CL.splice(+b.dataset.x,1);drawClasses()});
+}
+$('clsAdd').onclick=()=>{CL.push({id:'',name:`${CL.length+1}반`});drawClasses()};
+$('clsSave').onclick=async()=>{try{await api('grow/classes',{classes:CL});await load();msg('clsMsg','저장했어요.',true)}catch(e){msg('clsMsg',e.message);renderClasses()}};
+const CHN={plant:'새싹',bird:'알',fish:'물고기',human:'사람'};
+const ago=t=>{if(!t)return'';const m=(Date.now()-t)/6e4;return m<60?'방금':m<1440?`${Math.floor(m/60)}시간 전`:`${Math.floor(m/1440)}일 전`};
+function renderKids(){
+  const f=$('kidFilter'),cur=f.value;
+  f.innerHTML=`<option value="">모든 반</option>`+D.classes.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');f.value=cur;
+  const list=D.kids.filter(k=>!f.value||k.cls===f.value);
+  $('kidN').textContent=`${D.kids.length}명`;
+  $('kidRows').innerHTML=list.map(k=>`<tr><td><b>${esc(k.name)}</b><br><span class="note">${ago(k.last)}</span></td><td><select data-cls="${k.id}" aria-label="${esc(k.name)} 반">${D.classes.map(c=>`<option value="${esc(c.id)}" ${c.id===k.cls?'selected':''}>${esc(c.name)}</option>`).join('')}</select></td><td>${esc(k.pet)}<br><span class="note">${CHN[k.char]||''} ${k.stage+1}단계</span></td><td>${k.xp}</td><td>${k.week}/7</td><td>${k.streak}일</td><td style="white-space:nowrap"><button class="gb cream sm" data-pin="${k.id}">숫자 바꾸기</button> <button class="gb red sm" data-del="${k.id}">삭제</button></td></tr>`).join('')||'<tr><td colspan="7" class="note">아직 들어온 아이가 없어요. ④에서 주소를 알려 주세요.</td></tr>';
+  $('kidRows').querySelectorAll('[data-cls]').forEach(s=>s.onchange=async()=>{try{await api('grow/kid',{id:s.dataset.cls,cls:s.value});await load();msg('kidMsg','반을 옮겼어요.',true)}catch(e){msg('kidMsg',e.message);load()}});
+  $('kidRows').querySelectorAll('[data-pin]').forEach(b=>b.onclick=async()=>{const k=D.kids.find(x=>x.id===b.dataset.pin);const v=prompt(`${k.name}의 새 숫자 4자리`);if(v==null)return;
+    try{await api('grow/kid',{id:k.id,pin:v.trim()});msg('kidMsg',`${k.name}의 숫자를 ${v.trim()}(으)로 바꿨어요. 아이에게 알려 주세요.`,true)}catch(e){msg('kidMsg',e.message)}});
+  $('kidRows').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const k=D.kids.find(x=>x.id===b.dataset.del);if(!confirm(`${k.name}(${k.pet})을 지울까요? 경험치와 기록이 모두 사라지고 되돌릴 수 없어요.`))return;
+    try{await api('grow/kid',{id:k.id,delete:true});await load();msg('kidMsg',`${k.name}을 지웠어요.`,true)}catch(e){msg('kidMsg',e.message)}});
+}
+$('kidFilter').onchange=renderKids;
+
+/* ── ③ 캐릭터 그림 ── */
+$('artType').innerHTML=CHARS.map(c=>`<option value="${c.id}">${c.kind} (${c.stages.join(' → ')})</option>`).join('');
+$('artType').onchange=artGrid;
+function artGrid(){
+  const id=$('artType').value,c=CHARS.find(x=>x.id===id);
+  $('artGrid').innerHTML=c.stages.map((n,i)=>`<div class="slot">${charSVG(id,i,0,true)}${i+1}. ${esc(n)}<label>올리기<input type="file" accept="image/png,image/jpeg,image/webp" data-st="${i}" hidden></label>${ART[id]&&ART[id][i]?`<button data-x="${i}">기본으로</button>`:''}</div>`).join('');
+  $('artGrid').querySelectorAll('input').forEach(inp=>inp.onchange=()=>uploadArt(id,+inp.dataset.st,inp.files[0]));
+  $('artGrid').querySelectorAll('button[data-x]').forEach(b=>b.onclick=()=>sendArt(id,+b.dataset.x,null,'기본 그림으로 되돌렸어요.'));
+}
+async function sendArt(id,st,data,ok){try{const d=await api('grow/art',{id,st,data});D.art=d.art;ART={};for(const k in d.art)ART[k]=d.art[k].map((v,i)=>v?`/art/${k}/${i}?v=${v}`:null);artGrid();msg('artMsg',ok,true)}catch(e){msg('artMsg',e.message)}}
+function clearBg(g,w,h){
+  const im=g.getImageData(0,0,w,h),d=im.data,seen=new Uint8Array(w*h),st=[];
+  const cs=[0,w-1,(h-1)*w,(h-1)*w+w-1].map(i=>[d[i*4],d[i*4+1],d[i*4+2],d[i*4+3]]);
+  if(cs.some(c=>c[3]<20))return;
+  const ref=cs[0],near=i=>Math.abs(d[i*4]-ref[0])+Math.abs(d[i*4+1]-ref[1])+Math.abs(d[i*4+2]-ref[2])<60;
+  if(!cs.every(c=>Math.abs(c[0]-ref[0])+Math.abs(c[1]-ref[1])+Math.abs(c[2]-ref[2])<60))return;
+  for(let x=0;x<w;x++){st.push(x,(h-1)*w+x)}for(let y=0;y<h;y++){st.push(y*w,y*w+w-1)}
+  while(st.length){const i=st.pop();if(seen[i]||!near(i))continue;seen[i]=1;d[i*4+3]=0;const x=i%w;if(x>0)st.push(i-1);if(x<w-1)st.push(i+1);if(i>=w)st.push(i-w);if(i<w*(h-1))st.push(i+w)}
+  g.putImageData(im,0,0);
+}
+function uploadArt(id,st,file){
+  if(!file)return;if(file.size>8*1024*1024)return msg('artMsg','8MB보다 작은 그림을 올려 주세요.');
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{const k=Math.min(1,420/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);const g=cv.getContext('2d');g.drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);if($('artBg').checked)clearBg(g,cv.width,cv.height);
+    let d=cv.toDataURL('image/webp',.88);if(!d.startsWith('data:image/webp'))d=cv.toDataURL('image/png');sendArt(id,st,d,`${st+1}단계 그림을 바꿨어요. 아이들 화면에도 바로 바뀌어요.`)};
+  img.onerror=()=>msg('artMsg','그림 파일을 읽지 못했어요.');img.src=url;
+}
+
+/* ── ④ 알리기 ── */
+let qrDone='';
+function share(){
+  const base=location.origin;$('appUrl').textContent=base+'/';$('quizUrl').textContent=base+'/play';
+  if(qrDone!==base&&window.QRCode){$('qr').innerHTML='';new QRCode($('qr'),{text:base+'/',width:170,height:170});qrDone=base}
+}
+$('copyUrl').onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+'/');$('copyUrl').textContent='복사했어요 ✓'}catch(e){}};
+
+$('expBtn').onclick=async()=>{try{const d=await api('grow/export');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download=`말씀친구-백업-${d.at.slice(0,10)}.json`;a.click();msg('bakMsg','내려받았어요.',true)}catch(e){msg('bakMsg',e.message)}};
+$('impFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const d=JSON.parse(await f.text());if(!confirm(`이 백업(${(d.at||'').slice(0,10)}, 아이 ${Object.keys(d.data&&d.data.kids||{}).length}명)으로 지금 자료를 모두 바꿀까요? 지금 기록은 사라져요.`))return;
+    const r=await api('grow/import',d);await load(true);msg('bakMsg',`되살렸어요. 아이 ${r.kids}명`,true)}catch(e){msg('bakMsg','되살리기 실패: '+e.message)}};
+if(KEY)login(KEY).catch(()=>logout());
+}
+</script>
+</body>
+</html>
